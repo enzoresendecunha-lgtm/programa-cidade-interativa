@@ -1,12 +1,12 @@
 /* Shared, local page-turn renderer. Both faces are textured on a flexible mesh. */
-window.turnBook=async function({book,front,back,forward,url,prepare,finish,edge}){
+window.turnBook=async function({book,front,back,forward,url,prepare,finish,edge,duration:customDuration}){
  let canvas; try{
  const images=await Promise.all([front,back].map(async p=>{if(!p)return null;const im=new Image();im.src=url(p);await im.decode();return im;}));
  const w=book.clientWidth/2,h=book.clientHeight,dpr=Math.min(devicePixelRatio||1,2),pad=h*.24;
  canvas=document.createElement('canvas');canvas.width=Math.ceil(2*w*dpr);canvas.height=Math.ceil((h+2*pad)*dpr);
  Object.assign(canvas.style,{position:'absolute',left:'0',top:`${-pad/h*100}%`,width:'100%',height:`${(h+2*pad)/h*100}%`,zIndex:8,pointerEvents:'none'});
  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);book.append(canvas);book.classList.add('moving');
- const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:edge?1500:1100;
+ const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:(customDuration??(edge?1500:1100));
  const sign=forward?1:-1,N=120;
  function draw(t){const angle=Math.PI*t, wave=Math.sin(angle);ctx.clearRect(0,0,2*w,h+2*pad);
  const pts=[{x:w,z:0}];for(let j=0;j<N;j++){const u=(j+.5)/N,a=angle+(edge?.06:.95)*wave*(2*u-0.65);const p=pts[j];pts.push({x:p.x+sign*w/N*Math.cos(a),z:p.z+w/N*Math.sin(a)});}

@@ -622,8 +622,9 @@ main section[id]{scroll-margin-top:78px}
 </head>
 <body class="no-js">
 <div id="ci-mobile-intro" aria-hidden="true"><div class="ci-scene"><img class="ci-original" src="img/livro-clicavel.png" alt="" fetchpriority="high"><div class="ci-book"><div class="ci-base"><img src="livro/p-12.webp" alt=""></div><div class="ci-page" style="--delay:4.090s;--duration:0.48s;z-index:9"><img src="livro/p-11.webp" alt=""><div class="ci-back"></div></div><div class="ci-page" style="--delay:3.860s;--duration:0.48s;z-index:10"><img src="livro/p-10.webp" alt=""><div class="ci-back"></div></div><div class="ci-page" style="--delay:3.630s;--duration:0.48s;z-index:11"><img src="livro/p-09.webp" alt=""><div class="ci-back"></div></div><div class="ci-page" style="--delay:3.400s;--duration:0.48s;z-index:12"><img src="livro/p-08.webp" alt=""><div class="ci-back"></div></div><div class="ci-page" style="--delay:3.170s;--duration:0.48s;z-index:13"><img src="livro/p-07.webp" alt=""><div class="ci-back"></div></div><div class="ci-page" style="--delay:2.940s;--duration:0.48s;z-index:14"><img src="livro/p-06.webp" alt=""><div class="ci-back"></div></div><div class="ci-page" style="--delay:2.710s;--duration:0.48s;z-index:15"><img src="livro/p-05.webp" alt=""><div class="ci-back"></div></div><div class="ci-page" style="--delay:2.480s;--duration:0.48s;z-index:16"><img src="livro/p-04.webp" alt=""><div class="ci-back"></div></div><div class="ci-page" style="--delay:2.250s;--duration:0.48s;z-index:17"><img src="livro/p-03.webp" alt=""><div class="ci-back"></div></div><div class="ci-page" style="--delay:2.020s;--duration:0.48s;z-index:18"><img src="livro/p-02.webp" alt=""><div class="ci-back"></div></div><div class="ci-cover"><img src="img/intro-capa-original.png" alt=""><div class="ci-back"></div></div></div></div></div>
+<script src="intro-flex.js"></script>
 <script>
-(()=>{const el=document.getElementById('ci-mobile-intro');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('ci.mobile.intro.v4'))return;sessionStorage.setItem('ci.mobile.intro.v4','1')}catch(e){};if(location.hash)return;el.classList.add('ci-running');el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation()},{passive:false});const finish=()=>el.remove();el.addEventListener('animationend',e=>{if(e.target===el)finish()});setTimeout(finish,6800);window.addEventListener('pageshow',e=>{if(e.persisted)finish()});})();
+(()=>{const el=document.getElementById('ci-mobile-intro');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('ci.mobile.intro.v4'))return;sessionStorage.setItem('ci.mobile.intro.v4','1')}catch(e){};if(location.hash)return;el.classList.add('ci-running');if(window.ciFlexibleIntro)window.ciFlexibleIntro(el);el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation()},{passive:false});const finish=()=>el.remove();el.addEventListener('animationend',e=>{if(e.target===el)finish()});setTimeout(finish,6800);window.addEventListener('pageshow',e=>{if(e.persisted)finish()});})();
 </script>
 <div class="progress" id="progress"></div>
 
@@ -633,7 +634,7 @@ main section[id]{scroll-margin-top:78px}
 </div>
 
 <nav class="nav" id="nav">
-  <a class="marca" href="#topo" aria-label="Cidade Interativa — início"><img class="marca-logo" src="img/logo-cidade-interativa-nav.png" alt="Cidade Interativa"></a>
+  <a class="marca" href="#topo" aria-label="Cidade Interativa — início"><img class="marca-logo" src="img/logo-cidade-interativa-claro.webp" alt="Cidade Interativa"></a>
   <ul>
     <li><a href="#abertura">Fundamentos</a></li>
     <li><a href="#prefacio">Prefácio</a></li>
@@ -663,10 +664,10 @@ main section[id]{scroll-margin-top:78px}
 <!-- Abertura institucional adaptada ao layout: apenas as logomarcas mantêm a arte original -->
 <section class="abertura-institucional" id="abertura" aria-label="Apresentação institucional da Cidade Interativa e do Policentrismo Interativo">
   <div class="abertura-conteudo">
-    <img class="abertura-logo" src="img/logo-cidade-interativa-abertura.png" alt="Cidade Interativa — Organização Urbana como Ferramenta de Gestão" fetchpriority="high">
+    <img class="abertura-logo" src="img/logo-cidade-interativa-claro.webp" data-logo-tema="cidade-interativa" alt="Cidade Interativa — Organização Urbana como Ferramenta de Gestão" fetchpriority="high">
     <p class="abertura-texto">É um programa de interesse público municipal, com apoio institucional da Prefeitura Municipal de Uberlândia, formalizado por meio do Protocolo de Intenções SEDEI nº 02/2026.</p>
     <div class="abertura-divisor" aria-hidden="true"></div>
-    <img class="abertura-logo policentrismo" src="img/logo-policentrismo-interativo-abertura.png" alt="Policentrismo Interativo">
+    <img class="abertura-logo policentrismo" src="img/logo-policentrismo-interativo-claro.webp" data-logo-tema="policentrismo-interativo" alt="Policentrismo Interativo">
     <p class="abertura-texto">É a tese central do programa: uma cidade só se torna efetivamente policêntrica quando seus polos detêm autonomia funcional e interoperabilidade sistêmica.</p>
     <a class="abertura-continuar" href="#prefacio">Conheça o programa ↓</a>
   </div>
@@ -686,7 +687,7 @@ main section[id]{scroll-margin-top:78px}
       <p class="rv">Essa trajetória despertou uma inquietação: como transformar o crescimento das cidades em prosperidade coletiva?</p>
       <p class="rv">Foi essa pergunta que me levou a estudar e desenvolver o <strong>Policentrismo Interativo</strong>, uma nova visão sobre a organização urbana, e o <strong>Programa Cidade Interativa</strong> no qual o território é compreendido como um ativo estratégico.</p>
       <p class="rv"><em>Quando a cidade reconhece sua natureza, a prosperidade deixa de ser meta e se torna consequência.</em></p>
-      <div class="rv assinatura-prefacio"><img src="img/assinatura-humberto.png" alt="Assinatura de Humberto Moreira"></div>
+      <div class="rv assinatura-prefacio"><img src="img/assinatura-humberto.png" data-assinatura-tema alt="Assinatura de Humberto Moreira"></div>
     </div>
   </div>
 </section>
@@ -1292,11 +1293,10 @@ if(temGSAP && !REDUZ){
 })();
 </script>
 <script>
-(()=>{const link=document.getElementById('bookAccess');let busy=false;link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();if(busy)return;busy=true;link.classList.add('opening');setTimeout(()=>location.assign(link.href),2550);});window.addEventListener('pageshow',()=>{busy=false;link.classList.remove('opening');});})();
-</script>
+</script><script src="book-turn.js"></script><script src="book-access-flex.js"></script>
 
 <script>
 (()=>{const key='ci.book.return';const link=document.getElementById('bookAccess');link.addEventListener('click',()=>{try{sessionStorage.setItem(key,JSON.stringify({url:location.href,y:scrollY}));}catch(e){}},true);window.addEventListener('pageshow',()=>{try{if(sessionStorage.getItem(key+'.restore')!=='1')return;sessionStorage.removeItem(key+'.restore');const saved=JSON.parse(sessionStorage.getItem(key));if(saved&&Number.isFinite(saved.y)){requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:saved.y,behavior:'instant'})));}}catch(e){}});})();
 </script>
-</body>
+<script>(()=>{const root=document.documentElement, mq=matchMedia('(prefers-color-scheme: dark)');function sync(){const dark=root.dataset.theme?root.dataset.theme==='dark':mq.matches;document.querySelectorAll('[data-logo-tema]').forEach(img=>{img.src='img/logo-'+img.dataset.logoTema+'-'+(dark?'escuro':'claro')+'.webp';});document.querySelectorAll('[data-assinatura-tema]').forEach(img=>{img.src=dark?'img/assinatura-humberto-escuro.webp':'img/assinatura-humberto.png';});}new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);sync();})();</script></body>
 </html>
