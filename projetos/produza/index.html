@@ -69,7 +69,7 @@ a{color:inherit}
 #videoIntro{position:fixed;inset:0;z-index:20000;background:#161616;display:grid;place-items:center;overflow:hidden}#videoIntro[hidden]{display:none}#videoIntro video{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}#introText{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(#1119,#111c);gap:16px;color:white}#introText[hidden]{display:none}#introText h1{font-size:clamp(25px,5vw,44px);max-width:700px;margin:0}#introText p{max-width:480px;line-height:1.5;margin:0}#introText button{background:#ffffff20;border:1px solid #ffffff80;padding:14px 22px}#introSkip{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));right:16px;z-index:2;background:#111b;font-size:13px}body.video-pending{overflow:hidden!important}body.video-pending #rotateIntro{visibility:hidden}body.video-pending main,body.video-pending header{visibility:hidden}
 #ending{position:fixed;inset:0;z-index:21000;display:grid;place-items:center;padding:16px;background:linear-gradient(#161616b8,#161616e8);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s,visibility .65s;overflow:auto;text-align:center}body.ending-open #ending{opacity:1;visibility:visible;pointer-events:auto}#ending .ending-content{max-width:620px;display:flex;flex-direction:column;align-items:center;gap:12px;margin:auto}#ending h2{font-size:clamp(22px,4vw,36px);margin:0}#ending p{margin:0;line-height:1.45;color:#ddd}#ending a,#ending button{display:block;text-decoration:none;color:#fff;border:1px solid #aaa;border-radius:7px;padding:10px 18px;background:#ffffff18;font:inherit}#ending button{background:transparent;border-color:transparent;color:#ddd}body.ending-open #enterBookFull,body.ending-open #pageHint{visibility:hidden} @media(max-height:400px){#ending .ending-content{gap:7px}#ending p{font-size:13px}#ending a,#ending button{padding:7px 12px;font-size:14px}}@media(prefers-reduced-motion:reduce){#ending{transition:none}}
 
-:root{--mesa:#161616;--mesa-2:#242424;--claro:#eee;--ipe:#d2b58b}.top{background:linear-gradient(#242424,#24242400)}.dock{background:linear-gradient(#16161600,#161616 35%)}.sum{background:#242424}.thumbs button{background-color:#333}body.video-pending .dock,body.video-pending .nav-l,body.video-pending .nav-r,body.video-pending #openBookHint{visibility:hidden}body.ending-open #openBookHint{visibility:hidden}.top a.v{letter-spacing:.08em}</style></head><body class="video-pending"><section id="videoIntro" aria-label="Apresentação institucional"><video id="introVideo" playsinline preload="metadata" poster="convite.jpg"><source src="introducao.mp4" type="video/mp4"></video><div id="introText"><small>PROGRAMA CIDADE INTERATIVA · PRODUZA</small><h1>Da visão estratégica à articulação institucional.</h1><p>Antes de conhecer o projeto, descubra como essa visão começa a ganhar território.</p><button id="introPlay" type="button">▶ Assistir à apresentação</button><p id="introError" role="status"></p></div><button id="introSkip" type="button">Ir para o livro</button></section>
+:root{--mesa:#161616;--mesa-2:#242424;--claro:#eee;--ipe:#d2b58b}.top{background:linear-gradient(#242424,#24242400)}.dock{background:linear-gradient(#16161600,#161616 35%)}.sum{background:#242424}.thumbs button{background-color:#333}body.video-pending .dock,body.video-pending .nav-l,body.video-pending .nav-r,body.video-pending #openBookHint{visibility:hidden}body.ending-open #openBookHint{visibility:hidden}.top a.v{letter-spacing:.08em}</style><style>.camera-ampliada .stage{overflow:hidden}.camera-ampliada .nav-l,.camera-ampliada .nav-r{display:block;width:30px;height:38px;opacity:.75}.camera-ampliada .nav-l:disabled,.camera-ampliada .nav-r:disabled{opacity:.2}.camera-ampliada #openBookHint{display:none}.top #bZoom{white-space:normal;line-height:1.1}</style></head><body class="video-pending"><section id="videoIntro" aria-label="Apresentação institucional"><video id="introVideo" playsinline preload="metadata" poster="convite.jpg"><source src="introducao.mp4" type="video/mp4"></video><div id="introText"><small>PROGRAMA CIDADE INTERATIVA · PRODUZA</small><h1>Da visão estratégica à articulação institucional.</h1><p>Antes de conhecer o projeto, descubra como essa visão começa a ganhar território.</p><button id="introPlay" type="button">▶ Assistir à apresentação</button><p id="introError" role="status"></p></div><button id="introSkip" type="button">Ir para o livro</button></section>
 <header class="top">
   <a class="v" id="ciBackToSite" href="../../">← Site Cidade Interativa</a>
   <button id="bSum" aria-expanded="false">Sumário</button>
@@ -89,7 +89,6 @@ a{color:inherit}
   <div class="linha"><input type="range" id="slider" min="1" max="16" value="1" aria-label="Ir para a página"><span class="pg" id="pg"></span></div>
   <div class="thumbs" id="thumbs"></div>
 </footer>
-<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Leitura ampliada"><div class="zoom-tools"><button id="zoomClose">Voltar ao livro</button><button id="zoomDouble">Visualizar página dupla</button></div><div id="zoomPages"></div><div class="zoom-nav"><button id="zoomPrev">‹</button><span id="zoomCount"></span><button id="zoomNext">›</button></div></div>
 
 <section id="ending" role="dialog" aria-modal="true" aria-labelledby="endingTitle" aria-hidden="true" inert><div class="ending-content"><small>PRODUZA · PROGRAMA CIDADE INTERATIVA</small><h2 id="endingTitle">O PRODUZA é parte de uma visão maior.</h2><p>Conheça os fundamentos de uma nova maneira de planejar cidades, integrar territórios e gerar prosperidade coletiva.</p><a id="endingLink" href="../../livro.html">Conhecer o livro Cidade Interativa</a><button id="endingReturn" type="button">↶ Voltar à leitura do PRODUZA</button></div></section><script src="../../book-turn.js"></script><script>
 const TOTAL = 16, LIVRE = 16;    // Livro todo aberto: todas as páginas são lidas direto de livro/p-NN.webp (sem cadastro e sem /api).
@@ -100,7 +99,19 @@ const src = n => `p-${nn(n)}.webp`;
 const liberado = n => true;
 const $ = id => document.getElementById(id);
 const book=$('book'), esq=$('esq'), dir=$('dir');
-let single = false, pag = 1, ocupado = false;
+let single = false, pag = 1, ocupado = false, ampliado=false;
+function camera(n=pag, duration=550){
+ const stage=$('stage'), w=book.clientWidth,h=book.clientHeight; if(!w||!h)return;
+ book.style.transitionDuration=matchMedia('(prefers-reduced-motion: reduce)').matches?'0ms':duration+'ms';
+ if(!ampliado){book.style.transform='';stage.style.clipPath='';return;}
+ const scale=Math.min((stage.clientWidth-12)/(w/2),(stage.clientHeight-12)/h);
+ const side=spreadDe(n)[0]===n?1:-1;
+ book.style.transform=`translateX(${side*w*scale/4}px) scale(${scale})`;
+ const inset=Math.max(0,(stage.clientWidth-w*scale/2)/2);
+ stage.style.clipPath=`inset(0 ${inset}px)`;
+}
+function modo(on,n=pag){if(ocupado)return;ampliado=on;pag=n;document.body.classList.toggle('camera-ampliada',on);$('bZoom').textContent=on?'Visualizar página dupla':'Ampliar';$('bZoom').setAttribute('aria-pressed',String(on));render();}
+
 
 // spread: capa sozinha à direita; depois pares (2-3, 4-5, ...)
 const spreadDe = n => n===1?[0,1]:n===TOTAL?[TOTAL,0]:n%2===0?[n,n+1]:[n-1,n];
@@ -125,31 +136,33 @@ function render(){
   const s = spreadDe(pag);
   book.classList.toggle('cover',!s[0]); book.classList.toggle('backcover',!s[1]);
   if(single){ pinta(esq, s[0]); } else { pinta(esq, s[0]); pinta(dir, s[1]); }
+  camera(pag);
   const fim = Math.max(...s);
-  $('pg').textContent = single ? `${pag} / ${TOTAL}` : `${s[0]&&s[1]?s.join("–"):fim} / ${TOTAL}`;
+  $('pg').textContent = ampliado ? `${pag} / ${TOTAL}` : `${s[0]&&s[1]?s.join("–"):fim} / ${TOTAL}`;
   $('slider').value = pag;
-  $('ant').disabled = pag <= 1; $('prox').disabled = fim >= TOTAL;
+  $('ant').disabled = pag <= 1; $('prox').disabled = ampliado ? false : fim>=TOTAL;
   document.querySelectorAll('#thumbs button').forEach((b,i)=>{ const n=i+1; b.classList.toggle('on', s.includes(n)); b.classList.toggle('lk', !liberado(n)); b.style.backgroundImage=`url(${src(liberado(n)?n:1)})`; });
   const on=document.querySelector('#thumbs button.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
   try{ history.replaceState(null,'',`#p${pag}`); localStorage.setItem('produza-livro-pag',pag); }catch(e){}
   // pré-carrega o próximo par
   [1,2,3].forEach(k=>{ const n=(single?pag:spreadDe(pag)[1])+k; if(n<=TOTAL && liberado(n)){ const i=new Image(); i.src=src(n);} });
 }
-function alvo(d){ const s=spreadDe(pag); if(single) return pag+d; return d>0 ? Math.min(TOTAL,Math.max(...s)+1) : Math.max(1,s[0]-2); }
+function alvo(d){ const s=spreadDe(pag); if(ampliado) return pag+d; return d>0 ? Math.min(TOTAL,Math.max(...s)+1) : Math.max(1,s[0]-2); }
 function ir(n, animar=true){
+  if(n>TOTAL&&ampliado&&pag===TOTAL&&!ocupado){modo(false);showEnding();return;}
   n = Math.max(1, Math.min(TOTAL, n));
   if(ocupado||document.body.classList.contains("video-pending")||document.body.classList.contains("ending-open"))return;
-  if(!animar || matchMedia('(prefers-reduced-motion: reduce)').matches){pag=n;render();if(pag===TOTAL&&animar)showEnding();return;}
-  const de=spreadDe(pag), para=spreadDe(n); if(de[0]===para[0]&&de[1]===para[1])return;
+  if(!animar || matchMedia('(prefers-reduced-motion: reduce)').matches){pag=n;render();if(pag===TOTAL&&animar&&!ampliado)showEnding();return;}
+  const de=spreadDe(pag), para=spreadDe(n); if(de[0]===para[0]&&de[1]===para[1]){if(ampliado){pag=n;render();}return;}
   const frente=n>pag; ocupado=true; const edge=!de[0]||!de[1]||!para[0]||!para[1];
   $('ant').disabled=$('prox').disabled=true;
-  turnBook({book,front:de[frente?1:0],back:para[frente?0:1],forward:frente,url:src,edge,prepare(){book.style.transitionDuration=(edge?1500:1100)+'ms';book.classList.toggle('cover',!para[0]);book.classList.toggle('backcover',!para[1]);if(frente)pinta(dir,para[1]);else pinta(esq,para[0]);},finish(){pag=n;ocupado=false;render();if(pag===TOTAL&&frente)showEnding();}});
+  turnBook({book,front:de[frente?1:0],back:para[frente?0:1],forward:frente,url:src,edge,prepare(){book.style.transitionDuration=(edge?1500:1100)+'ms';book.classList.toggle('cover',!para[0]);book.classList.toggle('backcover',!para[1]);if(frente)pinta(dir,para[1]);else pinta(esq,para[0]);if(ampliado)camera(n,edge?1500:1100);},finish(){pag=n;ocupado=false;render();if(pag===TOTAL&&frente&&!ampliado)showEnding();}});
 }
 $('prox').onclick=()=>ir(alvo(1)); $('ant').onclick=()=>ir(alvo(-1));
 $('slider').oninput=e=>{ ir(+e.target.value,false); };
-addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ') { e.preventDefault(); ir(alvo(1)); } if(e.key==='ArrowLeft') ir(alvo(-1)); if(e.key==='Escape'){ $('zoom').classList.remove('on'); $('sum').classList.remove('on'); } });
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ') { e.preventDefault(); ir(alvo(1)); } if(e.key==='ArrowLeft') ir(alvo(-1)); if(e.key==='Escape'){ if(ampliado)modo(false); $('sum').classList.remove('on'); } });
 let x0=null, dragAt=0; book.style.touchAction='pan-y'; book.addEventListener('pointerdown',e=>{x0=e.clientX;}); window.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){dragAt=Date.now();ir(alvo(dx<0?1:-1));}});book.addEventListener('pointercancel',()=>x0=null);
-let tapTimer=null,lastTap=0; $('stage').addEventListener('click',e=>{if(Date.now()-dragAt<400||e.target.closest('.trava')||!book.contains(e.target)||ocupado)return;const r=book.getBoundingClientRect(),right=e.clientX>r.left+r.width/2;const pair=spreadDe(pag);const n=pair[right?1:0]||pag;if(pag===1){ir(2);return}if(tapTimer&&Date.now()-lastTap<320){clearTimeout(tapTimer);tapTimer=null;window.ciZoomPage(n);return}lastTap=Date.now();tapTimer=setTimeout(()=>{tapTimer=null;ir(alvo(right&&pag!==TOTAL?1:-1))},320)});
+let tapTimer=null,lastTap=0; $('stage').addEventListener('click',e=>{if(Date.now()-dragAt<400||e.target.closest('.trava')||!book.contains(e.target)||ocupado)return;const r=book.getBoundingClientRect(),right=e.clientX>r.left+r.width/2;const pair=spreadDe(pag);const n=pair[right?1:0]||pag;if(pag===1){ir(2);return}if(tapTimer&&Date.now()-lastTap<320){clearTimeout(tapTimer);tapTimer=null;modo(!ampliado,ampliado?pag:n);return}lastTap=Date.now();tapTimer=setTimeout(()=>{tapTimer=null;ir(alvo(ampliado?1:(right&&pag!==TOTAL?1:-1)))},320)});
 // miniaturas e sumário
 for(let n=1;n<=TOTAL;n++){ const b=document.createElement('button'); b.title='Página '+n; b.setAttribute('aria-label','Página '+n); b.onclick=()=>ir(n,false); $('thumbs').appendChild(b); }
 SUM.forEach(([t,n])=>{ const b=document.createElement('button'); b.innerHTML=`${t}<span>${n}${n>LIVRE&&false?' 🔒':''}</span>`; b.onclick=()=>{ $('sum').classList.remove('on'); ir(n,false); }; $('sum').appendChild(b); });
@@ -157,18 +170,14 @@ $('bSum').onclick=()=>{ const on=$('sum').classList.toggle('on'); $('bSum').setA
 
 
 
-addEventListener('resize',()=>{ dimensiona(); });
+addEventListener('resize',()=>{ dimensiona(); camera(); });
 // começa onde parou (ou no #pN do link)
 const h=location.hash.match(/^#p(\d+)/); let salvo=1; try{ salvo=+(localStorage.getItem('produza-livro-pag')||1); }catch(e){} let ini=h?+h[1]:1; pag=Math.max(1,Math.min(TOTAL,ini||1));
 render();
 addEventListener('hashchange',()=>{ const m=location.hash.match(/^#p(\d+)/); if(m && +m[1]!==pag) ir(+m[1],false); });
 </script><button id="openBookHint" hidden>Toque para abrir o livro<span aria-hidden="true">⌄</span></button><script>
-(()=>{const hint=$('openBookHint');function sync(){hint.hidden=pag!==1||ocupado||document.body.classList.contains("video-pending");if(!hint.hidden)hint.style.top=Math.max(85,dir.getBoundingClientRect().top-8)+'px'}hint.onclick=()=>{ir(2);sync()};new MutationObserver(()=>requestAnimationFrame(sync)).observe(book,{attributes:true,attributeFilter:['class','style']});window.addEventListener('resize',()=>requestAnimationFrame(sync));book.addEventListener('transitionend',sync);sync();
-let zp=1,dual=false;const zoom=$('zoom'),pages=$('zoomPages');const illustrated=new Set([2,4,6,8,10,12,14]);function draw(){const pair=spreadDe(zp).filter(Boolean);const show=dual?pair:[zp];pages.classList.toggle('dupla',dual&&pair.length===2);pages.replaceChildren(...show.map(n=>{const im=new Image();im.src=src(n);im.alt='Página '+n;return im}));$('zoomCount').textContent=show.join('–')+' / '+TOTAL;$('zoomDouble').hidden=pair.length!==2||(!dual&&!illustrated.has(pair[0]));$('zoomDouble').textContent=dual?'Visualizar página individual':'Visualizar página dupla';$('zoomPrev').disabled=show[0]===1;$('zoomNext').disabled=show.at(-1)===TOTAL;}
-function open(n){if(ocupado||document.body.classList.contains("video-pending")||document.body.classList.contains("ending-open"))return;zp=n;dual=false;zoom.classList.add('on');draw()}function close(){zoom.classList.remove('on');ir(zp,false);if(zp===TOTAL)showEnding()}function step(d){const p=spreadDe(zp).filter(Boolean);zp=Math.max(1,Math.min(TOTAL,dual?(d>0?p.at(-1)+1:p[0]-1):zp+d));draw()}
-window.ciZoomPage=open;$('bZoom').onclick=()=>open(pag);$('zoomClose').onclick=close;$('zoomDouble').onclick=()=>{dual=!dual;draw()};$('zoomPrev').onclick=()=>step(-1);$('zoomNext').onclick=()=>step(1);window.addEventListener('keydown',e=>{if(!zoom.classList.contains('on'))return;if(['ArrowRight','ArrowLeft','Escape',' '].includes(e.key)){e.stopImmediatePropagation();e.preventDefault();if(e.key==='Escape')close();else step(e.key==='ArrowLeft'?-1:1)}},true);
-let start=null;pages.addEventListener('touchstart',e=>{start=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});pages.addEventListener('touchmove',e=>{if(e.touches.length>1)start=null},{passive:true});pages.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start[0],dy=t.clientY-start[1];start=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5&&(visualViewport?.scale||1)<1.05)step(dx<0?1:-1)},{passive:true});
-// Double tap selects the actual page without triggering a page turn.
+(()=>{const hint=$('openBookHint');function sync(){hint.hidden=pag!==1||ocupado||ampliado||document.body.classList.contains("video-pending");if(!hint.hidden)hint.style.top=Math.max(85,dir.getBoundingClientRect().top-8)+'px'}hint.onclick=()=>{ir(2);sync()};new MutationObserver(()=>requestAnimationFrame(sync)).observe(book,{attributes:true,attributeFilter:['class','style']});window.addEventListener('resize',()=>requestAnimationFrame(sync));book.addEventListener('transitionend',sync);sync();
+$('bZoom').onclick=()=>modo(!ampliado);window.ciZoomPage=n=>modo(true,n);
 })();</script><script>
 function showEnding(){const el=$('ending');el.inert=false;el.setAttribute('aria-hidden','false');document.body.classList.add('ending-open');$('endingLink').focus({preventScroll:true});}function returnReading(){const el=$('ending');$('endingReturn').blur();el.inert=true;el.setAttribute('aria-hidden','true');document.body.classList.remove('ending-open');pag=1;render();$('book').style.transitionDuration='';}$('endingReturn').addEventListener('click',returnReading);$('ending').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('endingLink')?$('endingReturn'):$('endingLink')).focus();}if(e.key==='Escape'){e.preventDefault();returnReading();}});
 </script><script>(()=>{const intro=document.getElementById('videoIntro'),v=document.getElementById('introVideo'),text=document.getElementById('introText'),play=document.getElementById('introPlay'),skip=document.getElementById('introSkip'),err=document.getElementById('introError');let finished=false;async function finish(){if(finished)return;finished=true;v.pause();try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen()}catch(e){}intro.hidden=true;document.body.classList.remove('video-pending');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event("produza-ready"));}play.addEventListener('click',()=>{text.hidden=true;v.controls=true;const promise=v.play();try{if(document.documentElement.requestFullscreen){const f=document.documentElement.requestFullscreen();if(f)f.catch(()=>{});}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();}catch(e){}if(promise)promise.catch(()=>{text.hidden=false;v.controls=false;err.textContent='Toque novamente para iniciar ou avance para o livro.';});});v.addEventListener('ended',finish);skip.addEventListener('click',finish);v.addEventListener('error',()=>{text.hidden=false;err.textContent='Não foi possível carregar o vídeo. Você pode continuar para o livro.';});document.addEventListener('keydown',e=>{if(!finished&&['ArrowLeft','ArrowRight'].includes(e.key)){e.stopImmediatePropagation();}},true);})();</script></body></html>
