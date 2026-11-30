@@ -1,7 +1,7 @@
 /* Shared, local page-turn renderer. Both faces are textured on a flexible mesh. */
 window.turnBook=async function({book,front,back,forward,url,prepare,finish,edge,duration:customDuration}){
- let canvas; try{
- const images=await Promise.all([front,back].map(async p=>{if(!p)return null;const im=new Image();im.src=url(p);await im.decode();return im;}));
+ let canvas,prepared=false; try{
+ const images=await Promise.all([front,back].map(async p=>{if(!p)return null;const im=new Image();im.src=url(p);if(im.decode){try{await im.decode();}catch(e){if(!im.complete||!im.naturalWidth)await new Promise((ok,fail)=>{im.onload=ok;im.onerror=fail;if(im.complete)(im.naturalWidth?ok:fail)();});}}else if(!im.complete)await new Promise((ok,fail)=>{im.onload=ok;im.onerror=fail;});return im;}));
  const w=book.clientWidth/2,h=book.clientHeight,dpr=Math.min(devicePixelRatio||1,2),pad=h*.24;
  canvas=document.createElement('canvas');canvas.width=Math.ceil(2*w*dpr);canvas.height=Math.ceil((h+2*pad)*dpr);
  Object.assign(canvas.style,{position:'absolute',left:'0',top:`${-pad/h*100}%`,width:'100%',height:`${(h+2*pad)/h*100}%`,zIndex:8,pointerEvents:'none'});
@@ -18,6 +18,6 @@ window.turnBook=async function({book,front,back,forward,url,prepare,finish,edge,
  ctx.drawImage(im,u*im.width,0,im.width/N,im.height,x,y,width,hh);
  const light=Math.cos(angle+(edge?.06:.95)*wave*(2*j/N-.65));ctx.fillStyle=`rgba(0,0,0,${wave*(.08+.26*(1-Math.abs(light)))})`;ctx.fillRect(x,y,width,hh);ctx.fillStyle=`rgba(255,255,255,${wave*.12*Math.max(0,light)})`;ctx.fillRect(x,y,width,hh);}
  if(edge&&wave>.01){ctx.strokeStyle=`rgba(210,200,185,${wave*.7})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tip,pp[N].y);ctx.lineTo(tip,pp[N].y+pp[N].h);ctx.stroke();}}
- draw(0);prepare();await new Promise(resolve=>{let start;function tick(now){start??=now;const r=duration?Math.min(1,(now-start)/duration):1;draw(r*r*(3-2*r));if(r<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});
- }catch(e){console.warn('Page animation fallback',e);}finally{if(canvas)canvas.remove();book.classList.remove('moving');finish();}
+ draw(0);prepare();prepared=true;await new Promise(resolve=>{let start;function tick(now){start??=now;const r=duration?Math.min(1,(now-start)/duration):1;draw(r*r*(3-2*r));if(r<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});
+ }catch(e){console.warn('Page animation fallback',e);if(canvas)canvas.remove();if(!prepared){const leaf=document.createElement('div');leaf.className='folha '+(forward?'vai':'volta');for(const [cls,p] of [['f',front],['b',back]]){const face=document.createElement('div');face.className=cls;face.style.backgroundImage=p?`url(${url(p)})`:'none';if(!p)face.style.backgroundColor='transparent';leaf.append(face);}book.append(leaf);try{prepare();leaf.getBoundingClientRect();leaf.classList.add('virando');await new Promise(r=>setTimeout(r,800));}finally{leaf.remove();}}}finally{if(canvas)canvas.remove();book.classList.remove('moving');finish();}
 };
