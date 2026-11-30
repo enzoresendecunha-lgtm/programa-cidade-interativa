@@ -2,12 +2,13 @@
 (()=>{
  const link=document.getElementById('bookAccess'),stage=link.querySelector('.book-stage');
  const url=n=>`livro/p-${String(n).padStart(2,'0')}.webp`;
- let busy=false, generation=0, preview, frame;
+ let busy=false, generation=0, preview, frame, indicator;
  const delay=ms=>new Promise(r=>setTimeout(r,ms));
- function reset(){generation++;busy=false;preview?.remove();frame?.remove();stage.querySelector('.book-cover').style.opacity='';link.removeAttribute('aria-busy');}
+ function reset(){generation++;busy=false;preview?.remove();frame?.remove();indicator?.remove();stage.querySelector('.book-cover').style.opacity='';link.removeAttribute('aria-busy');}
  link.addEventListener('click',async e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   e.preventDefault();if(busy)return;busy=true;const token=++generation;link.setAttribute('aria-busy','true');
+  indicator=document.createElement('span');indicator.className='book-loading-indicator';indicator.setAttribute('role','status');indicator.setAttribute('aria-label','Carregando livro');stage.append(indicator);
   let ready=false;
   frame=document.createElement('iframe');frame.title='Pré-carregamento do leitor';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;
   Object.assign(frame.style,{position:'fixed',width:'100vw',height:'100vh',left:'-200vw',top:'0',visibility:'hidden',pointerEvents:'none'});
