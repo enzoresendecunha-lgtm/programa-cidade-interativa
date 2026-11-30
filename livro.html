@@ -89,15 +89,18 @@ a{color:inherit}
 <meta property="og:description" content="Leia gratuitamente o livro Cidade Interativa — Organização Urbana como Ferramenta de Gestão, de Humberto Moreira, com 64 páginas disponíveis no navegador.">
 <meta property="og:image" content="https://programacidadeinterativa.com.br/img/og-convite.jpg">
 <style>.ci-seo-heading{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}</style>
-<style>@media (orientation:landscape) and (pointer:coarse) and (max-height:650px){.top{padding:3px 12px;gap:8px}.top button,.dock button{height:28px;min-width:28px;padding:0 8px;font-size:11px}.stage{inset:35px 0 38px}.dock{padding:3px 10px}.dock .linha{margin-bottom:0;gap:6px}.thumbs{display:none}.nav-l,.nav-r{display:none}}</style><style>.camera-ampliada .stage{overflow:hidden}.camera-ampliada .nav-l,.camera-ampliada .nav-r{display:block;width:30px;height:38px;opacity:.75}.camera-ampliada .nav-l:disabled,.camera-ampliada .nav-r:disabled{opacity:.2}.camera-ampliada #openBookHint{display:none}.top #bZoom{white-space:normal;line-height:1.1}</style></head>
+<style>@media (orientation:landscape) and (pointer:coarse) and (max-height:650px){.top{padding:3px 12px;gap:8px}.top button,.dock button{height:28px;min-width:28px;padding:0 8px;font-size:11px}.stage{inset:35px 0 38px}.dock{padding:3px 10px}.dock .linha{margin-bottom:0;gap:6px}.thumbs{display:none}.nav-l,.nav-r{display:none}}</style><style>.camera-ampliada .stage{overflow:hidden}.camera-ampliada .nav-l,.camera-ampliada .nav-r{display:block;width:30px;height:38px;opacity:.75}.camera-ampliada .nav-l:disabled,.camera-ampliada .nav-r:disabled{opacity:.2}.camera-ampliada #openBookHint{display:none}.top #bZoom{white-space:normal;line-height:1.1}</style><style>
+#returnProduza{position:fixed;z-index:22;left:50%;top:var(--return-top,60px);transform:translateX(-50%);background:rgba(250,239,220,.86);color:#603718;border:1px solid rgba(255,244,225,.65);border-radius:99px;padding:9px 18px;text-decoration:none;font:500 12px Inter,system-ui,sans-serif;white-space:nowrap;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 3px 12px #0002}#returnProduza[hidden]{display:none}.from-produza .stage{top:var(--return-stage,110px)}
+</style></head>
 <body>
 <header class="top">
   <a class="v" id="ciBackToSite" href="./index.html#livro">← Voltar ao site</a>
-  <button id="bSum" aria-expanded="false">Sumário</button>
   <div class="t">Humberto Moreira · <b>Cidade Interativa</b></div>
   <button id="bZoom" title="Ampliar página">Ampliar</button>
 </header>
-<nav class="sum" id="sum" aria-label="Sumário"></nav>
+<a id="returnProduza" href="./projetos/produza/?retorno=livro" hidden>← Voltar ao PRODUZA</a>
+<script>(()=>{if(new URLSearchParams(location.search).get('origem')==='produza'){document.body.classList.add('from-produza');document.getElementById('returnProduza').hidden=false;}})();</script>
+
 
 <main class="stage" id="stage" aria-live="polite">
   <h1 class="ci-seo-heading">Livro Cidade Interativa — Organização Urbana como Ferramenta de Gestão</h1>
@@ -115,10 +118,6 @@ a{color:inherit}
 <script>
 const TOTAL = 64, LIVRE = 64;    // Livro todo aberto: todas as páginas são lidas direto de livro/p-NN.webp (sem cadastro e sem /api).
                                 // Para voltar a travar, reduza LIVRE (e tire as páginas bloqueadas da pasta pública).
-const SUM = [['Capa',1],['Prefácio',4],['Sumário',6],['O Oceano do Policentrismo Interativo',7],['Da cidade monocêntrica à malha colaborativa',13],
-  ['Os 7 Núcleos Vocacionais',17],['CONECTA — Parque Tecnológico',18],['INTEGRA — Parque Interativo',24],['PRODUZA — Parque Indústria',30],
-  ['ENCONTRA — Consumo e Diversão',36],['CONTEMPLA — Parque Ecológico',42],['DIVIRTA — Lazer e Esporte',48],['CONVIVA — o coração',53],
-  ['CONVIVA — Parque Intergeracional',54],['Conclusão',60],['Quem caminha com você',61],['O autor',63]];
 const nn = n => String(n).padStart(2,'0');
 const src = n => { if (n <= LIVRE) return `livro/p-${nn(n)}.webp`; const c = CICadastro.livro(); return c ? `/api/ci/livro/p-${nn(n)}.webp?p=${encodeURIComponent(c.p)}&k=${c.k}` : `livro/p-${nn(LIVRE)}.webp`; };
 const liberado = n => n <= LIVRE || !!CICadastro.livro();
@@ -184,19 +183,18 @@ function ir(n, animar=true){
 }
 $('prox').onclick=()=>ir(alvo(1)); $('ant').onclick=()=>ir(alvo(-1));
 $('slider').oninput=e=>{ ir(+e.target.value,false); };
-addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ') { e.preventDefault(); ir(alvo(1)); } if(e.key==='ArrowLeft') ir(alvo(-1)); if(e.key==='Escape'){ if(ampliado)modo(false); $('sum').classList.remove('on'); } });
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ') { e.preventDefault(); ir(alvo(1)); } if(e.key==='ArrowLeft') ir(alvo(-1)); if(e.key==='Escape'){ if(ampliado)modo(false); } });
 let x0=null, dragAt=0; book.style.touchAction='pan-y'; book.addEventListener('pointerdown',e=>{x0=e.clientX;}); window.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){dragAt=Date.now();ir(alvo(dx<0?1:-1));}});book.addEventListener('pointercancel',()=>x0=null);
 let tapTimer=null,lastTap=0; $('stage').addEventListener('click',e=>{if(Date.now()-dragAt<400||e.target.closest('.trava')||!book.contains(e.target)||ocupado)return;const r=book.getBoundingClientRect(),right=e.clientX>r.left+r.width/2;const pair=spreadDe(pag);const n=pair[right?1:0]||pag;if(pag===1){ir(2);return}if(tapTimer&&Date.now()-lastTap<320){clearTimeout(tapTimer);tapTimer=null;modo(!ampliado,ampliado?pag:n);return}lastTap=Date.now();tapTimer=setTimeout(()=>{tapTimer=null;ir(alvo(ampliado?1:(right&&pag!==TOTAL?1:-1)))},320)});
 // miniaturas e sumário
 for(let n=1;n<=TOTAL;n++){ const b=document.createElement('button'); b.title='Página '+n; b.setAttribute('aria-label','Página '+n); b.onclick=()=>ir(n,false); $('thumbs').appendChild(b); }
-SUM.forEach(([t,n])=>{ const b=document.createElement('button'); b.innerHTML=`${t}<span>${n}${n>LIVRE&&!CICadastro.livro()?' 🔒':''}</span>`; b.onclick=()=>{ $('sum').classList.remove('on'); ir(n,false); }; $('sum').appendChild(b); });
-$('bSum').onclick=()=>{ const on=$('sum').classList.toggle('on'); $('bSum').setAttribute('aria-expanded',on); };
 
 
 
 addEventListener('resize',()=>{ dimensiona(); camera(); });
 // começa onde parou (ou no #pN do link)
 const h=location.hash.match(/^#p(\d+)/); let salvo=1; try{ salvo=+(localStorage.getItem('ci-livro-pag')||1); }catch(e){} let ini=h?+h[1]:1; pag=Math.max(1,Math.min(TOTAL,ini||1));
+if(document.body.classList.contains('from-produza')){const topBar=document.querySelector('.top');const returnLink=$('returnProduza');function positionReturn(){document.body.style.setProperty('--return-top',Math.ceil(topBar.getBoundingClientRect().bottom+5)+'px');document.body.style.setProperty('--return-stage',Math.ceil(returnLink.getBoundingClientRect().bottom+10)+'px');dimensiona();camera();}positionReturn();addEventListener('resize',positionReturn);if(window.ResizeObserver)new ResizeObserver(positionReturn).observe(topBar);}
 render();
 addEventListener('hashchange',()=>{ const m=location.hash.match(/^#p(\d+)/); if(m && +m[1]!==pag) ir(+m[1],false); });
 </script>
@@ -208,4 +206,8 @@ addEventListener('hashchange',()=>{ const m=location.hash.match(/^#p(\d+)/); if(
 </style><button id="openBookHint" hidden>Toque para abrir o livro<span aria-hidden="true">⌄</span></button><script>
 (()=>{const hint=$('openBookHint');function sync(){hint.hidden=pag!==1||ocupado||ampliado;if(!hint.hidden)hint.style.top=Math.max(85,dir.getBoundingClientRect().top-8)+'px'}hint.onclick=()=>{ir(2);sync()};new MutationObserver(()=>requestAnimationFrame(sync)).observe(book,{attributes:true,attributeFilter:['class','style']});window.addEventListener('resize',()=>requestAnimationFrame(sync));book.addEventListener('transitionend',sync);sync();
 $('bZoom').onclick=()=>modo(!ampliado);window.ciZoomPage=n=>modo(true,n);
-})();</script></body></html>
+})();</script><style>
+#openBookHint span{display:none}#gestureHand{position:fixed;z-index:22;width:clamp(34px,9vw,58px);height:auto;pointer-events:none;overflow:visible;transform:translate(-35%,-12%);opacity:.75;filter:drop-shadow(0 1px 3px #0008)}#gestureHand[hidden],#swipeBookHint[hidden]{display:none}#swipeBookHint{position:fixed;z-index:21;left:50%;transform:translate(-50%,-100%);color:var(--claro);font:14px Inter,system-ui;text-align:center;white-space:nowrap;padding:8px;pointer-events:none}#gestureHand.tap{animation:ciTap 2s ease-in-out infinite}#gestureHand.swipe{animation:ciSwipe 2.8s ease-in-out infinite}#gestureHand.swipe circle{display:none}@keyframes ciTap{0%,100%{transform:translate(-35%,5%) scale(1);opacity:.35}45%,60%{transform:translate(-35%,-12%) scale(.9);opacity:.85}}@keyframes ciSwipe{0%{transform:translate(-35%,-12%);opacity:0}15%{transform:translate(-35%,-12%);opacity:.8}75%{transform:translate(calc(-35% - var(--gesture-distance)), -12%);opacity:.8}90%,100%{transform:translate(calc(-35% - var(--gesture-distance)), -12%);opacity:0}}@media(prefers-reduced-motion:reduce){#gestureHand.tap,#gestureHand.swipe{animation:none}}
+</style><div id="swipeBookHint" hidden>Arraste para passar de página</div><svg id="gestureHand" hidden aria-hidden="true" viewBox="0 0 64 80"><circle cx="23" cy="10" r="9" fill="none" stroke="#fff" opacity=".6"/><path d="M17 39V12Q23 2 28 12V33Q35 27 39 36Q46 31 50 40Q57 36 59 46V57Q57 69 49 76H30L9 49Q3 37 13 36Z" fill="#fff" fill-opacity=".62" stroke="#fff" stroke-opacity=".85"/></svg><script>
+(()=>{const hand=$('gestureHand'),swipe=$('swipeBookHint'),hint=$('openBookHint');let done=false;function sync(){const blocked=ocupado||ampliado||document.body.classList.contains('video-pending')||document.body.classList.contains('ending-open');if(pag>3)done=true;const tap=!blocked&&pag===1,slide=!blocked&&!done&&(pag===2||pag===3);hand.hidden=!(tap||slide);swipe.hidden=!slide;if(hand.hidden)return;const r=dir.getBoundingClientRect();if(!r.width||!r.height){hand.hidden=true;swipe.hidden=true;return}hand.classList.toggle('tap',tap);hand.classList.toggle('swipe',slide);hand.style.left=(tap?r.left+r.width/2:r.right-r.width*.08)+'px';hand.style.top=(r.top+r.height*.5)+'px';hand.style.setProperty('--gesture-distance',r.width*.92+'px');if(slide)swipe.style.top=Math.max(document.querySelector('.top').getBoundingClientRect().bottom+30,r.top-8)+'px';}let pending=false;function queue(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;sync()})}}new MutationObserver(queue).observe(book,{attributes:true,attributeFilter:['class','style'],childList:true,subtree:true});new MutationObserver(queue).observe(document.body,{attributes:true,attributeFilter:['class']});window.addEventListener('resize',queue);window.addEventListener('produza-ready',queue);book.addEventListener('transitionend',queue);sync();})();
+</script></body></html>
