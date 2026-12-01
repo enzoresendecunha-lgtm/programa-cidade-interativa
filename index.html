@@ -702,7 +702,7 @@ main section[id]{scroll-margin-top:78px}
 <section class="malha" id="malha">
   <div class="wrap">
     <div class="palco">
-      <div class="malha-visual"><canvas id="malhaCv" width="900" height="900" role="img" aria-label="Simulação: viagens diárias numa cidade radial, no policentrismo convencional e no Policentrismo Interativo"></canvas><div class="legenda"><span><i style="background:var(--corten)"></i>viagem ao centro principal</span><span><i style="background:#3f6e3a"></i>cotidiano resolvido perto de casa</span><span><i style="background:#e3a913"></i>troca entre Centros Interativos</span></div></div>
+      <div class="malha-visual"><canvas id="malhaCv" width="900" height="900" role="img" aria-label="Simulação: viagens diárias numa cidade radial, no policentrismo convencional e no Policentrismo Interativo"></canvas><div class="legenda"><span><i style="background:#FF2020"></i>viagem ao centro principal</span><span><i style="background:#22B544"></i>cotidiano resolvido perto de casa</span><span><i style="background:#FF9500"></i>troca entre Centros Interativos</span></div></div>
       <div class="malha-copy">
         <h2 class="rv">A tese</h2>
       <h3 class="malha-subtitulo rv">Da cidade radial à malha colaborativa</h3>
@@ -1249,7 +1249,7 @@ if(temGSAP && !REDUZ){
     {nos:[CENTRO], links:[]},
     {nos:[CENTRO,...anel(5,235,.3)], links:'hub'},
     {nos:[CENTRO,...anel(7,255,-1.57)], links:'malha'}];
-  const cores=['#9c2f4f','#5b7fa6','#c9822e','#7a3a1c','#7d5ba6','#3f6e3a','#d39a1c'];
+  const cores=Array(7).fill('#8a4320');
   const range=document.getElementById('malhaRange');
   const mix=(a,b,t)=>a+(b-a)*t;
   const smooth=t=>t*t*(3-2*t);
@@ -1267,7 +1267,7 @@ if(temGSAP && !REDUZ){
     return p.u<.95?{a:n,b:ns[(ns.indexOf(n)+1)%ns.length],type:2}:{a:n,b:CENTRO,type:0};
   }
   particles.forEach(p=>p.routes=[0,1,2].map(m=>route(p,m)));
-  const palette=[[138,67,32],[63,110,58],[227,169,19]];
+  const palette=[[255,32,32],[34,181,68],[255,149,0]];
   function frame(now){
     const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
     val=REDUZ?alvo:mix(val,alvo,1-Math.exp(-dt*9));
@@ -1281,7 +1281,7 @@ if(temGSAP && !REDUZ){
     const grow=Math.min(1,val), mesh=Math.max(0,val-1);
     const ns=nodes.map((n,i)=>{const old=MODOS[1].nos[1+i%5];return {x:mix(C,mix(old.x,n.x,mesh),grow),y:mix(C,mix(old.y,n.y,mesh),grow)};});
     g.setLineDash([5,8]);g.lineWidth=2;
-    ns.forEach((n,i)=>{const w=grow*(i<5?1:mesh);g.globalAlpha=w*.65;g.strokeStyle='#8a4320';g.beginPath();g.moveTo(C,C);g.lineTo(n.x,n.y);g.stroke();g.globalAlpha=mesh*.75;g.strokeStyle='#e3a913';g.beginPath();g.moveTo(n.x,n.y);g.lineTo(ns[(i+1)%7].x,ns[(i+1)%7].y);g.stroke();});g.setLineDash([]);
+    ns.forEach((n,i)=>{const w=grow*(i<5?1:mesh);g.globalAlpha=w*.65;g.strokeStyle='#FF2020';g.beginPath();g.moveTo(C,C);g.lineTo(n.x,n.y);g.stroke();g.globalAlpha=mesh*.75;g.strokeStyle='#FF9500';g.beginPath();g.moveTo(n.x,n.y);g.lineTo(ns[(i+1)%7].x,ns[(i+1)%7].y);g.stroke();});g.setLineDash([]);
     let distance=0,center=0,trade=0;
     for(const p of particles){
       const r=p.routes[lo],s=p.routes[hi];
@@ -1295,7 +1295,7 @@ if(temGSAP && !REDUZ){
       const x=mix(ax,bx,k)-(by-ay)/Math.max(1,d)*bend;
       const y=mix(ay,by,k)+(bx-ax)/Math.max(1,d)*bend;
       // Classifica pelo trajeto predominante, sem misturar as cores da legenda.
-      // Nos modelos completos, somente viagens ao centro principal são marrons.
+      // Nos modelos completos, somente viagens ao centro principal são vermelhas.
       const tipo=f<0.5?r.type:s.type;
       const rgb=palette[tipo];
       g.fillStyle='rgb('+rgb.join(',')+')';g.globalAlpha=.82;
