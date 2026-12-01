@@ -830,19 +830,43 @@ main section[id]{scroll-margin-top:78px}
  eq.step=1;eq.addEventListener('input',update);update();
  if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
 
- const N=matchMedia('(max-width:860px)').matches?420:900;
- const P=Array.from({length:N},(_,i)=>{const a=i*2.399963,r=35+365*Math.sqrt((i+.5)/N);return {a,r,k:i%7,phase:(i*.61803398875)%1,speed:.12+(i%13)*.009,local:28+(i*17%67)}});
- const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
- function frame(now){requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!vis)return;time+=dt;val=mix(val,target,1-Math.exp(-dt*7));if(Math.abs(val-target)<.001)val=target;
- const css=getComputedStyle(document.documentElement),brown=css.getPropertyValue('--corten').trim()||'#8a4320',gold=css.getPropertyValue('--ipe').trim()||'#e3a913';
- const e=smooth(val), f=smooth(val-1);ctx.clearRect(0,0,W,W);ctx.save();ctx.beginPath();ctx.arc(C,C,C-8,0,tau);ctx.clip();
- nodes.forEach((n,i)=>{line(n,nodes[(i+1)%7],brown,f*.45);line(n,nodes[(i+2)%7],gold,f*.25);line(n,center,brown,f*.18);for(let j=0;j<2;j++){const q=(time*.32+j*.5+i*.11)%1;ring(n,22+q*78,gold,f*.45*(1-q))}});
- for(let i=0;i<N;i++){const p=P[i],n=nodes[p.k],q=(time*p.speed+p.phase)%1, a=p.a+time*.08;
- const radial=mix(9+p.r*.18,p.r,e);const x=C+radial*Math.cos(a),y=C+radial*Math.sin(a);
- let px,py;if(i%11===0){const dest=nodes[(p.k+1+(i%2))%7];const u=(1-Math.cos(q*tau))/2;px=mix(n.x,dest.x,u);py=mix(n.y,dest.y,u)}else{const r=25+p.local*(.5+.5*Math.cos(q*tau));px=n.x+r*Math.cos(a+q*tau);py=n.y+r*Math.sin(a+q*tau)}
- dot(mix(x,px,f),mix(y,py,f),1.5+(i%11===0?f:0),i%11===0?gold:brown,.8);
+ const legacyCanvas=document.createElement("canvas");legacyCanvas.width=legacyCanvas.height=W;const legacyCtx=legacyCanvas.getContext("2d");
+  const N=matchMedia('(max-width:860px)').matches?420:900, P=[];
+  for(let i=0;i<N;i++){const a=Math.random()*6.283,r=Math.random()*380;P.push({x:C+Math.cos(a)*r,y:C+Math.sin(a)*r,vx:0,vy:0,k:i%7})}
+  const legacyNodes=[...Array(7)].map((_,i)=>{const a=i/7*6.283-1.5708;return{x:C+Math.cos(a)*250,y:C+Math.sin(a)*250}});
+
+ function legacyDraw(m,alpha){
+    const dark=getComputedStyle(document.documentElement).getPropertyValue('--papel').trim().startsWith('#1');
+    legacyCtx.fillStyle=dark?'rgba(29,20,12,.28)':'rgba(244,236,221,.28)'; legacyCtx.fillRect(0,0,W,W);
+    // pesos: centro (atração), anel externo (expansão), nós (policentrismo)
+    const wC=Math.max(0,1-m*2.2), wE=Math.max(0,1-Math.abs(m-.45)*3.2), wN=Math.max(0,(m-.55)*2.4);
+    legacyNodes.forEach((n,i)=>{legacyCtx.beginPath();legacyCtx.arc(n.x,n.y,6+wN*16,0,6.283);legacyCtx.fillStyle=`rgba(227,169,19,${.15+wN*.7})`;legacyCtx.fill();
+      if(wN>.1){const nn=legacyNodes[(i+1)%7];legacyCtx.strokeStyle=`rgba(138,67,32,${wN*.5})`;legacyCtx.setLineDash([6,6]);legacyCtx.beginPath();legacyCtx.moveTo(n.x,n.y);legacyCtx.lineTo(nn.x,nn.y);legacyCtx.stroke();legacyCtx.setLineDash([])}});
+    legacyCtx.beginPath();legacyCtx.arc(C,C,8+wC*26,0,6.283);legacyCtx.fillStyle=`rgba(138,67,32,${.25+wC*.6})`;legacyCtx.fill();
+    for(const p of P){
+      let ax=0,ay=0;
+      const dx=C-p.x,dy=C-p.y,d=Math.hypot(dx,dy)+1;
+      ax+=dx/d*wC*.9; ay+=dy/d*wC*.9;                       // atração ao centro
+      const tr=400; ax+=-dx/d*wE*.55*(1-d/tr); ay+=-dy/d*wE*.55*(1-d/tr); // expansão
+      const n=legacyNodes[p.k], nx=n.x-p.x, ny=n.y-p.y, nd=Math.hypot(nx,ny)+1;
+      ax+=nx/nd*wN*.8; ay+=ny/nd*wN*.8;                     // centralidades
+      ax+=-ny/nd*wN*.35; ay+=nx/nd*wN*.35;                  // órbita viva
+      p.vx=(p.vx+ax)*.9+(Math.random()-.5)*.6; p.vy=(p.vy+ay)*.9+(Math.random()-.5)*.6;
+      p.x+=p.vx; p.y+=p.vy;
+      const r=Math.hypot(p.x-C,p.y-C); if(r>430){p.x=C+(p.x-C)*.98;p.y=C+(p.y-C)*.98}
+      legacyCtx.fillStyle=p.k===6?'#e3a913':(dark?'#e39462':'#8a4320');
+      legacyCtx.fillRect(p.x,p.y,2.4,2.4);
+    }
+ ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(legacyCanvas,0,0);ctx.restore();
  }
- dot(C,C,mix(mix(34,12,e),15,f),brown);nodes.forEach(n=>dot(n.x,n.y,mix(6,21,f),gold,mix(.15,1,f)));ctx.restore();}
+ function draw(mode,alpha,t,brown,gold,ink){if(alpha<.001)return;ctx.save();ctx.globalAlpha=1;
+ const pulse=(Math.sin(t*1.7)+1)/2;
+ {nodes.forEach((n,i)=>{line(n,nodes[(i+1)%7],brown,alpha*.45);line(n,nodes[(i+2)%7],gold,alpha*.25);line(n,center,brown,alpha*.18)});nodes.forEach((n,i)=>{for(let j=0;j<2;j++){const p=(t*.32+j*.5+i*.11)%1;ring(n,22+p*78,gold,alpha*.45*(1-p));flow(n,nodes[(i+1)%7],p,gold,alpha);flow(nodes[(i+2)%7],n,p,gold,alpha)}flow(n,center,(t*.15+i/7)%1,brown,alpha*.65);dot(n.x,n.y,21,gold,alpha)});dot(C,C,15,brown,alpha);
+ // Os pontos da expansão difusa são os mesmos que passam a orbitar os sete núcleos.
+ const q=alpha*alpha*(3-2*alpha);
+ P.forEach((p,i)=>{const n=nodes[p.k],a=i*2.399963+t*(.35+(i%5)*.045),r=25+(i*73%58);const x=mix(p.x,n.x+Math.cos(a)*r,q),y=mix(p.y,n.y+Math.sin(a)*r,q);dot(x,y,1.35,p.k===6?gold:brown,alpha);});}
+ ctx.restore();}
+ function frame(now){requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!vis)return;time+=dt;val=mix(val,target,1-Math.exp(-dt*7));if(Math.abs(val-target)<.001)val=target;const css=getComputedStyle(document.documentElement),brown=css.getPropertyValue('--corten').trim()||'#8a4320',gold=css.getPropertyValue('--ipe').trim()||'#e3a913',ink=css.getPropertyValue('--tinta').trim()||brown;ctx.clearRect(0,0,W,W);ctx.save();ctx.beginPath();ctx.arc(C,C,C-8,0,tau);ctx.clip();const f=Math.max(0,val-1);if(f<1)legacyDraw(Math.min(val,1)*.5,1-f);if(f>0)draw(2,f,time,brown,gold,ink);ctx.restore()}
  requestAnimationFrame(frame);
 })();
 </script>
