@@ -571,6 +571,7 @@ main section[id]{scroll-margin-top:78px}
 
 /* Forças — painel equilibrado, somente mobile */
 #forcas .forcas-legenda{display:none}
+#forcas .forcas-visual{opacity:1!important;transform:none!important}
 @media(max-width:860px){
  #forcas{padding:clamp(48px,9svh,90px) 0}
  #forcas .grid{display:block}
@@ -810,6 +811,63 @@ main section[id]{scroll-margin-top:78px}
  arrange();window.addEventListener('resize',size);if(nav&&window.ResizeObserver)new ResizeObserver(size).observe(nav);if(mobile.addEventListener)mobile.addEventListener('change',arrange);else mobile.addListener(arrange);
 })();
 </script>
+<script>
+/* ---------- FORÇAS: simulação atração × expansão ---------- */
+(function(){
+ const cv=document.getElementById('forcasCv'),ctx=cv.getContext('2d'),W=cv.width,C=W/2,eq=document.getElementById('eq'),est=document.getElementById('estado');
+ 
+ const nodes=Array.from({length:7},(_,i)=>({x:C+250*Math.cos(i*2*Math.PI/7-Math.PI/2),y:C+250*Math.sin(i*2*Math.PI/7-Math.PI/2)}));
+ const center={x:C,y:C}, tau=2*Math.PI;
+ const TXT=[['Monocentrismo',' tudo converge para um único centro. A atração vence, o solo encarece, a via satura — o centro original colapsa.'],['Expansão difusa',' a periferia cresce sem economia própria. Bairros-dormitório dependentes, deslocamentos longos, a mesma natureza problemática.'],['Policentrismo Interativo',' sete centralidades planejadas absorvem a atração e organizam a expansão. Equilíbrio dinâmico — cada núcleo já nasce com economia, serviços e infraestrutura.']];
+ let target=0,val=0,stage=-1,vis=true,last=0,time=0;
+ const homes=Array.from({length:100},(_,i)=>{const a=i*2.399963,r=100+(i*73%310);return{x:C+r*Math.cos(a),y:C+r*Math.sin(a)}});
+ const mix=(a,b,t)=>a+(b-a)*t;
+ function dot(x,y,r,color,alpha=1){ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();ctx.globalAlpha=1}
+ function line(a,b,color,alpha){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.setLineDash([5,7]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}
+ function ring(n,r,color,alpha){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(n.x,n.y,r,0,tau);ctx.stroke();ctx.globalAlpha=1}
+ function flow(a,b,p,color,alpha=1){dot(mix(a.x,b.x,p),mix(a.y,b.y,p),3.1,color,alpha*Math.min(1,p*12,(1-p)*12))}
+ function update(){target=Number(eq.value)/50;const s=target<.6?0:target<1.32?1:2;if(s!==stage){stage=s;const h=document.createElement('strong');h.textContent=TXT[s][0]+':';est.replaceChildren(h,document.createTextNode(TXT[s][1]));eq.setAttribute('aria-valuetext',TXT[s][0]);eq.parentElement.querySelectorAll('.lbls span').forEach((el,i)=>el.classList.toggle('active',i===s))}}
+ eq.step=1;eq.addEventListener('input',update);update();
+ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+
+ const legacyCanvas=document.createElement("canvas");legacyCanvas.width=legacyCanvas.height=W;const legacyCtx=legacyCanvas.getContext("2d");
+  const N=matchMedia('(max-width:860px)').matches?420:900, P=[];
+  for(let i=0;i<N;i++){const a=Math.random()*6.283,r=Math.random()*380;P.push({x:C+Math.cos(a)*r,y:C+Math.sin(a)*r,vx:0,vy:0,k:i%7})}
+  const legacyNodes=[...Array(7)].map((_,i)=>{const a=i/7*6.283-1.5708;return{x:C+Math.cos(a)*250,y:C+Math.sin(a)*250}});
+
+ function legacyDraw(m,alpha){
+    const dark=getComputedStyle(document.documentElement).getPropertyValue('--papel').trim().startsWith('#1');
+    legacyCtx.fillStyle=dark?'rgba(29,20,12,.28)':'rgba(244,236,221,.28)'; legacyCtx.fillRect(0,0,W,W);
+    // pesos: centro (atração), anel externo (expansão), nós (policentrismo)
+    const wC=Math.max(0,1-m*2.2), wE=Math.max(0,1-Math.abs(m-.45)*3.2), wN=Math.max(0,(m-.55)*2.4);
+    legacyNodes.forEach((n,i)=>{legacyCtx.beginPath();legacyCtx.arc(n.x,n.y,6+wN*16,0,6.283);legacyCtx.fillStyle=`rgba(227,169,19,${.15+wN*.7})`;legacyCtx.fill();
+      if(wN>.1){const nn=legacyNodes[(i+1)%7];legacyCtx.strokeStyle=`rgba(138,67,32,${wN*.5})`;legacyCtx.setLineDash([6,6]);legacyCtx.beginPath();legacyCtx.moveTo(n.x,n.y);legacyCtx.lineTo(nn.x,nn.y);legacyCtx.stroke();legacyCtx.setLineDash([])}});
+    legacyCtx.beginPath();legacyCtx.arc(C,C,8+wC*26,0,6.283);legacyCtx.fillStyle=`rgba(138,67,32,${.25+wC*.6})`;legacyCtx.fill();
+    for(const p of P){
+      let ax=0,ay=0;
+      const dx=C-p.x,dy=C-p.y,d=Math.hypot(dx,dy)+1;
+      ax+=dx/d*wC*.9; ay+=dy/d*wC*.9;                       // atração ao centro
+      const tr=400; ax+=-dx/d*wE*.55*(1-d/tr); ay+=-dy/d*wE*.55*(1-d/tr); // expansão
+      const n=legacyNodes[p.k], nx=n.x-p.x, ny=n.y-p.y, nd=Math.hypot(nx,ny)+1;
+      ax+=nx/nd*wN*.8; ay+=ny/nd*wN*.8;                     // centralidades
+      ax+=-ny/nd*wN*.35; ay+=nx/nd*wN*.35;                  // órbita viva
+      p.vx=(p.vx+ax)*.9+(Math.random()-.5)*.6; p.vy=(p.vy+ay)*.9+(Math.random()-.5)*.6;
+      p.x+=p.vx; p.y+=p.vy;
+      const r=Math.hypot(p.x-C,p.y-C); if(r>430){p.x=C+(p.x-C)*.98;p.y=C+(p.y-C)*.98}
+      legacyCtx.fillStyle=p.k===6?'#e3a913':(dark?'#e39462':'#8a4320');
+      legacyCtx.fillRect(p.x,p.y,2.4,2.4);
+    }
+ ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(legacyCanvas,0,0);ctx.restore();
+ }
+ function draw(mode,alpha,t,brown,gold,ink){if(alpha<.001)return;ctx.save();ctx.globalAlpha=1;
+ const pulse=(Math.sin(t*1.7)+1)/2;
+ {nodes.forEach((n,i)=>{line(n,nodes[(i+1)%7],brown,alpha*.45);line(n,nodes[(i+2)%7],gold,alpha*.25);line(n,center,brown,alpha*.18)});nodes.forEach((n,i)=>{for(let j=0;j<12;j++){const a=j*tau/12+i*.4, r=65+(j%3)*15,h={x:n.x+Math.cos(a)*r,y:n.y+Math.sin(a)*r};const p=(t*.27+j/12+i*.13)%1;flow(h,n,p,brown,alpha*.9);flow(n,h,(p+.5)%1,gold,alpha*.9)}for(let j=0;j<2;j++){const p=(t*.32+j*.5+i*.11)%1;ring(n,22+p*78,gold,alpha*.45*(1-p));flow(n,nodes[(i+1)%7],p,gold,alpha);flow(nodes[(i+2)%7],n,p,gold,alpha)}flow(n,center,(t*.15+i/7)%1,brown,alpha*.65);dot(n.x,n.y,21,gold,alpha);dot(n.x,n.y,8,brown,alpha)});dot(C,C,15,brown,alpha);}
+ ctx.restore();}
+ function frame(now){requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!vis)return;time+=dt;val=mix(val,target,1-Math.exp(-dt*7));if(Math.abs(val-target)<.001)val=target;const css=getComputedStyle(document.documentElement),brown=css.getPropertyValue('--corten').trim()||'#8a4320',gold=css.getPropertyValue('--ipe').trim()||'#e3a913',ink=css.getPropertyValue('--tinta').trim()||brown;ctx.clearRect(0,0,W,W);ctx.save();ctx.beginPath();ctx.arc(C,C,C-8,0,tau);ctx.clip();const f=Math.max(0,val-1);if(f<1)legacyDraw(Math.min(val,1)*.5,1-f);if(f>0)draw(2,f,time,brown,gold,ink);ctx.restore()}
+ requestAnimationFrame(frame);
+})();
+</script>
+
 <section class="oceano-transicao" id="policentrismo"><div class="wrap"><div class="oceano-transicao-grid"><div class="oceano-transicao-card rv"><div class="n">1</div><h3>O Centro como Aglomeração</h3><p>A imensidão do quadrante. A cidade se manifesta inteira em cada quadrante — Norte, Sul, Leste e Oeste —, sem deixar margens ou periferias esquecidas.</p></div>
 <div class="oceano-transicao-card rv"><div class="n">2</div><h3>A Centralidade Planejada</h3><p>As ondas de autonomia. Centralidade deixa de ser lugar e vira qualidade: a capacidade magnética de atrair fluxos, gerar encontros e resolver vidas — interconectados, no mesmo corpo de água.</p></div>
 <div class="oceano-transicao-card rv"><div class="n">3</div><h3>O Núcleo Vocacional</h3><p>A corrente social imaterial. O DNA de cada comunidade — saúde, tecnologia, educação, esporte, cultura. Não ocupa um lote: é a atmosfera que sintoniza as mentes.</p></div></div><div class="oceano-transicao-intro rv"><h2>O Oceano do Policentrismo</h2><h3>Onde o todo e a parte são um só.</h3><p>A cidade real não é um alvo estático com um único ponto central que congestiona e exclui. Ela é um oceano vivo — um ecossistema contínuo, onde o desenvolvimento não se fixa em coordenadas: flui.</p></div></div></section>
@@ -1166,60 +1224,6 @@ if(temGSAP && !REDUZ){
   cv.addEventListener('click',e=>{if(moved||(MOBILE&&S.prog<1))return;const r=cv.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,cam);const hit=ray.intersectObjects(islands.map(g=>g.userData.mesh))[0];if(hit){const g=islands.find(g=>g.userData.mesh===hit.object);abrirNucleo(g.userData.n.id);}});
 })();
 
-/* ---------- FORÇAS: simulação atração × expansão ---------- */
-(function(){
- const cv=document.getElementById('forcasCv'),ctx=cv.getContext('2d'),W=cv.width,C=W/2,eq=document.getElementById('eq'),est=document.getElementById('estado');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const nodes=Array.from({length:7},(_,i)=>({x:C+250*Math.cos(i*2*Math.PI/7-Math.PI/2),y:C+250*Math.sin(i*2*Math.PI/7-Math.PI/2)}));
- const center={x:C,y:C}, tau=2*Math.PI;
- const TXT=[['Monocentrismo',' tudo converge para um único centro. A atração vence, o solo encarece, a via satura — o centro original colapsa.'],['Expansão difusa',' a periferia cresce sem economia própria. Bairros-dormitório dependentes, deslocamentos longos, a mesma natureza problemática.'],['Policentrismo Interativo',' sete centralidades planejadas absorvem a atração e organizam a expansão. Equilíbrio dinâmico — cada núcleo já nasce com economia, serviços e infraestrutura.']];
- let target=0,val=0,stage=-1,vis=true,last=0,time=0;
- const homes=Array.from({length:100},(_,i)=>{const a=i*2.399963,r=100+(i*73%310);return{x:C+r*Math.cos(a),y:C+r*Math.sin(a)}});
- const mix=(a,b,t)=>a+(b-a)*t;
- function dot(x,y,r,color,alpha=1){ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();ctx.globalAlpha=1}
- function line(a,b,color,alpha){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.setLineDash([5,7]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}
- function ring(n,r,color,alpha){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(n.x,n.y,r,0,tau);ctx.stroke();ctx.globalAlpha=1}
- function flow(a,b,p,color,alpha=1){dot(mix(a.x,b.x,p),mix(a.y,b.y,p),3.1,color,alpha*Math.min(1,p*12,(1-p)*12))}
- function update(){target=Number(eq.value)/50;const s=target<.6?0:target<1.32?1:2;if(s!==stage){stage=s;const h=document.createElement('strong');h.textContent=TXT[s][0]+':';est.replaceChildren(h,document.createTextNode(TXT[s][1]));eq.setAttribute('aria-valuetext',TXT[s][0]);eq.parentElement.querySelectorAll('.lbls span').forEach((el,i)=>el.classList.toggle('active',i===s))}}
- eq.step=1;eq.addEventListener('input',update);update();
- if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
-
- const legacyCanvas=document.createElement("canvas");legacyCanvas.width=legacyCanvas.height=W;const legacyCtx=legacyCanvas.getContext("2d");
-  const N=MOBILE?420:900, P=[];
-  for(let i=0;i<N;i++){const a=Math.random()*6.283,r=Math.random()*380;P.push({x:C+Math.cos(a)*r,y:C+Math.sin(a)*r,vx:0,vy:0,k:i%7})}
-  const legacyNodes=[...Array(7)].map((_,i)=>{const a=i/7*6.283-1.5708;return{x:C+Math.cos(a)*250,y:C+Math.sin(a)*250}});
-
- function legacyDraw(m,alpha){
-    const dark=getComputedStyle(document.documentElement).getPropertyValue('--papel').trim().startsWith('#1');
-    legacyCtx.fillStyle=dark?'rgba(29,20,12,.28)':'rgba(244,236,221,.28)'; legacyCtx.fillRect(0,0,W,W);
-    // pesos: centro (atração), anel externo (expansão), nós (policentrismo)
-    const wC=Math.max(0,1-m*2.2), wE=Math.max(0,1-Math.abs(m-.45)*3.2), wN=Math.max(0,(m-.55)*2.4);
-    legacyNodes.forEach((n,i)=>{legacyCtx.beginPath();legacyCtx.arc(n.x,n.y,6+wN*16,0,6.283);legacyCtx.fillStyle=`rgba(227,169,19,${.15+wN*.7})`;legacyCtx.fill();
-      if(wN>.1){const nn=legacyNodes[(i+1)%7];legacyCtx.strokeStyle=`rgba(138,67,32,${wN*.5})`;legacyCtx.setLineDash([6,6]);legacyCtx.beginPath();legacyCtx.moveTo(n.x,n.y);legacyCtx.lineTo(nn.x,nn.y);legacyCtx.stroke();legacyCtx.setLineDash([])}});
-    legacyCtx.beginPath();legacyCtx.arc(C,C,8+wC*26,0,6.283);legacyCtx.fillStyle=`rgba(138,67,32,${.25+wC*.6})`;legacyCtx.fill();
-    for(const p of P){
-      let ax=0,ay=0;
-      const dx=C-p.x,dy=C-p.y,d=Math.hypot(dx,dy)+1;
-      ax+=dx/d*wC*.9; ay+=dy/d*wC*.9;                       // atração ao centro
-      const tr=400; ax+=-dx/d*wE*.55*(1-d/tr); ay+=-dy/d*wE*.55*(1-d/tr); // expansão
-      const n=legacyNodes[p.k], nx=n.x-p.x, ny=n.y-p.y, nd=Math.hypot(nx,ny)+1;
-      ax+=nx/nd*wN*.8; ay+=ny/nd*wN*.8;                     // centralidades
-      ax+=-ny/nd*wN*.35; ay+=nx/nd*wN*.35;                  // órbita viva
-      p.vx=(p.vx+ax)*.9+(Math.random()-.5)*.6; p.vy=(p.vy+ay)*.9+(Math.random()-.5)*.6;
-      p.x+=p.vx; p.y+=p.vy;
-      const r=Math.hypot(p.x-C,p.y-C); if(r>430){p.x=C+(p.x-C)*.98;p.y=C+(p.y-C)*.98}
-      legacyCtx.fillStyle=p.k===6?'#e3a913':(dark?'#e39462':'#8a4320');
-      legacyCtx.fillRect(p.x,p.y,2.4,2.4);
-    }
- ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(legacyCanvas,0,0);ctx.restore();
- }
- function draw(mode,alpha,t,brown,gold,ink){if(alpha<.001)return;ctx.save();ctx.globalAlpha=1;
- const pulse=(Math.sin(t*1.7)+1)/2;
- {nodes.forEach((n,i)=>{line(n,nodes[(i+1)%7],brown,alpha*.45);line(n,nodes[(i+2)%7],gold,alpha*.25);line(n,center,brown,alpha*.18)});nodes.forEach((n,i)=>{for(let j=0;j<12;j++){const a=j*tau/12+i*.4, r=65+(j%3)*15,h={x:n.x+Math.cos(a)*r,y:n.y+Math.sin(a)*r};const p=(t*.27+j/12+i*.13)%1;flow(h,n,p,brown,alpha*.9);flow(n,h,(p+.5)%1,gold,alpha*.9)}for(let j=0;j<2;j++){const p=(t*.32+j*.5+i*.11)%1;ring(n,22+p*78,gold,alpha*.45*(1-p));flow(n,nodes[(i+1)%7],p,gold,alpha);flow(nodes[(i+2)%7],n,p,gold,alpha)}flow(n,center,(t*.15+i/7)%1,brown,alpha*.65);dot(n.x,n.y,21,gold,alpha);dot(n.x,n.y,8,brown,alpha)});dot(C,C,15,brown,alpha);}
- ctx.restore();}
- function frame(now){requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!vis)return;if(!reduced.matches)time+=dt;val=reduced.matches?target:mix(val,target,1-Math.exp(-dt*7));if(Math.abs(val-target)<.001)val=target;const css=getComputedStyle(document.documentElement),brown=css.getPropertyValue('--corten').trim()||'#8a4320',gold=css.getPropertyValue('--ipe').trim()||'#e3a913',ink=css.getPropertyValue('--tinta').trim()||brown;ctx.clearRect(0,0,W,W);ctx.save();ctx.beginPath();ctx.arc(C,C,C-8,0,tau);ctx.clip();const f=Math.max(0,val-1);if(f<1)legacyDraw(Math.min(val,1)*.5,1-f);if(f>0)draw(2,f,time,brown,gold,ink);ctx.restore()}
- requestAnimationFrame(frame);
-})();
 </script>
 <script>
 /* Da cidade radial à malha colaborativa — simulação de viagens diárias.
