@@ -819,7 +819,8 @@ main section[id]{scroll-margin-top:78px}
  const nodes=Array.from({length:7},(_,i)=>({x:C+250*Math.cos(i*2*Math.PI/7-Math.PI/2),y:C+250*Math.sin(i*2*Math.PI/7-Math.PI/2)}));
  const center={x:C,y:C}, tau=2*Math.PI;
  const TXT=[['Monocentrismo',' tudo converge para um único centro. A atração vence, o solo encarece, a via satura — o centro original colapsa.'],['Expansão difusa',' o centro saturado encarece a moradia e força a população a buscar imóveis mais acessíveis na periferia, que permanece dependente dos empregos e serviços do centro.'],['Policentrismo Interativo',' sete centralidades planejadas absorvem a atração e organizam a expansão. Equilíbrio dinâmico — cada núcleo já nasce com economia, serviços e infraestrutura.']];
- let target=0,val=0,stage=-1,vis=false,started=false,initialPaint=false,last=0,time=0;
+ let frameDt=0;
+ let target=0,val=0,stage=-1,vis=false,started=false,initialPaint=false,last=0,time=0,expTime=0,swelling=0;
  const homes=Array.from({length:100},(_,i)=>{const a=i*2.399963,r=100+(i*73%310);return{x:C+r*Math.cos(a),y:C+r*Math.sin(a)}});
  const mix=(a,b,t)=>a+(b-a)*t;
  function dot(x,y,r,color,alpha=1){ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();ctx.globalAlpha=1}
@@ -830,7 +831,7 @@ main section[id]{scroll-margin-top:78px}
  eq.step=1;eq.addEventListener('input',()=>{started=true;update()});update();
  // A distribuição radial fica congelada até o gráfico entrar no campo de visão.
  // O scroll apenas dispara a animação inicial; o modulador mantém o controle.
- if('IntersectionObserver' in window)new IntersectionObserver(entries=>{const e=entries[0];vis=e.isIntersecting;if(!vis){started=false;initialPaint=false;time=0;val=target=0;eq.value=0;update();legacyCtx.clearRect(0,0,W,W);P.forEach(p=>{p.x=p.ox;p.y=p.oy;p.vx=p.vy=0;});}else if(e.intersectionRatio>=.5)started=true;},{threshold:[0,.5]}).observe(cv);
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{const e=entries[0];vis=e.isIntersecting;if(!vis){started=false;initialPaint=false;time=0;expTime=0;swelling=0;val=target=0;eq.value=0;update();legacyCtx.clearRect(0,0,W,W);P.forEach(p=>{p.x=p.ox;p.y=p.oy;p.vx=p.vy=0;});}else if(e.intersectionRatio>=.5)started=true;},{threshold:[0,.5]}).observe(cv);
  else {vis=true;started=true;}
 
  const legacyCanvas=document.createElement("canvas");legacyCanvas.width=legacyCanvas.height=W;const legacyCtx=legacyCanvas.getContext("2d");
@@ -842,15 +843,25 @@ main section[id]{scroll-margin-top:78px}
     const dark=getComputedStyle(document.documentElement).getPropertyValue('--papel').trim().startsWith('#1');
     legacyCtx.fillStyle=dark?'rgba(29,20,12,.28)':'rgba(244,236,221,.28)'; legacyCtx.fillRect(0,0,W,W);
     // pesos: centro (atração), anel externo (expansão), nós (policentrismo)
+    const expansion=Math.min(1,m*2), smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+    if(advance){expTime=expansion>.12?Math.min(8,expTime+frameDt):Math.max(0,expTime-frameDt*3);swelling+=(1-swelling)*Math.min(1,frameDt*.55);}
+    const pressure=smooth(expTime/1.8)*expansion, burst=smooth((expTime-1.8)/.65)*expansion, settled=smooth((expTime-2.45)/2.1)*expansion;
+    const core=8+26*swelling+pressure*(24-17*settled)+pressure*(4+3*(1-settled))*Math.sin(time*8);
     const wC=Math.max(0,1-m*2.2), wE=Math.max(0,1-Math.abs(m-.45)*3.2), wN=Math.max(0,(m-.55)*2.4);
     legacyNodes.forEach((n,i)=>{legacyCtx.beginPath();legacyCtx.arc(n.x,n.y,6+wN*16,0,6.283);legacyCtx.fillStyle=`rgba(227,169,19,${.15+wN*.7})`;legacyCtx.fill();
       if(wN>.1){const nn=legacyNodes[(i+1)%7];legacyCtx.strokeStyle=`rgba(138,67,32,${wN*.5})`;legacyCtx.setLineDash([6,6]);legacyCtx.beginPath();legacyCtx.moveTo(n.x,n.y);legacyCtx.lineTo(nn.x,nn.y);legacyCtx.stroke();legacyCtx.setLineDash([])}});
-    legacyCtx.beginPath();legacyCtx.arc(C,C,8+wC*26+wE*(22+3*Math.sin(time*5)),0,6.283);legacyCtx.fillStyle=`rgba(138,67,32,${Math.min(1,.25+wC*.6+wE*.4)})`;legacyCtx.fill();
+    legacyCtx.beginPath();legacyCtx.arc(C,C,Math.max(8,core),0,6.283);legacyCtx.fillStyle=`rgba(138,67,32,${Math.min(1,.35+swelling*.6+pressure*.1)})`;legacyCtx.fill();
     for(const p of P){
       let ax=0,ay=0;
       const dx=C-p.x,dy=C-p.y,d=Math.hypot(dx,dy)+1;
-      ax+=dx/d*wC*.9; ay+=dy/d*wC*.9;                       // atração ao centro
-      const tr=400; ax+=-dx/d*wE*.55*(1-d/tr); ay+=-dy/d*wE*.55*(1-d/tr); // expansão
+      const stay=p.k<2, orbit=core+9+(p.k*7%29)+pressure*8;
+      const radial=Math.max(-1,Math.min(1,(d-orbit)/35));
+      const hold=1-burst*(stay?0:1);
+      ax+=dx/d*radial*.95*hold; ay+=dy/d*radial*.95*hold;
+      const near=Math.max(0,1-Math.abs(d-orbit)/100);
+      ax+=dy/d*.48*near*hold; ay-=dx/d*.48*near*hold;                       // atração ao centro
+      const tr=330+(p.k*13%65); const push=stay?0:burst*(.65+1.5*(1-settled));
+      ax+=-dx/d*push*(1-d/tr); ay+=-dy/d*push*(1-d/tr); // expansão
       const n=legacyNodes[p.k], nx=n.x-p.x, ny=n.y-p.y, nd=Math.hypot(nx,ny)+1;
       ax+=nx/nd*wN*.8; ay+=ny/nd*wN*.8;                     // centralidades
       ax+=-ny/nd*wN*.35; ay+=nx/nd*wN*.35;                  // órbita viva
@@ -874,7 +885,7 @@ main section[id]{scroll-margin-top:78px}
  for(const n of [...nodes,center]){for(let arm=0;arm<2;arm++){ctx.beginPath();for(let j=0;j<=100;j++){const u=j/100,r=19+166*u,a=arm*Math.PI+u*4.8+t*.55;const x=n.x+r*Math.cos(a),y=n.y+r*Math.sin(a);if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.strokeStyle=n===center?brown:gold;ctx.globalAlpha=alpha*.48;ctx.lineWidth=1.8;ctx.stroke();ctx.globalAlpha=1;}}
  }
  ctx.restore();}
- function frame(now){requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if((!vis||!started)&&initialPaint)return;initialPaint=true;if(started&&vis)time+=dt;val=mix(val,target,1-Math.exp(-dt*7));if(Math.abs(val-target)<.001)val=target;const css=getComputedStyle(document.documentElement),brown=css.getPropertyValue('--corten').trim()||'#8a4320',gold=css.getPropertyValue('--ipe').trim()||'#e3a913',ink=css.getPropertyValue('--tinta').trim()||brown;ctx.clearRect(0,0,W,W);ctx.save();ctx.beginPath();ctx.arc(C,C,C-8,0,tau);ctx.clip();const f=Math.max(0,val-1);if(f<1)legacyDraw(Math.min(val,1)*.5,1-f,started&&vis);if(f>0)draw(2,f,time,brown,gold,ink);ctx.restore()}
+ function frame(now){requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;frameDt=dt;if((!vis||!started)&&initialPaint)return;initialPaint=true;if(started&&vis)time+=dt;val=mix(val,target,1-Math.exp(-dt*7));if(Math.abs(val-target)<.001)val=target;const css=getComputedStyle(document.documentElement),brown=css.getPropertyValue('--corten').trim()||'#8a4320',gold=css.getPropertyValue('--ipe').trim()||'#e3a913',ink=css.getPropertyValue('--tinta').trim()||brown;ctx.clearRect(0,0,W,W);ctx.save();ctx.beginPath();ctx.arc(C,C,C-8,0,tau);ctx.clip();const f=Math.max(0,val-1);if(f<1)legacyDraw(Math.min(val,1)*.5,1-f,started&&vis);if(f>0)draw(2,f,time,brown,gold,ink);ctx.restore()}
  requestAnimationFrame(frame);
 })();
 </script>
