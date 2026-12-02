@@ -818,7 +818,7 @@ main section[id]{scroll-margin-top:78px}
  
  const nodes=Array.from({length:7},(_,i)=>({x:C+250*Math.cos(i*2*Math.PI/7-Math.PI/2),y:C+250*Math.sin(i*2*Math.PI/7-Math.PI/2)}));
  const center={x:C,y:C}, tau=2*Math.PI;
- const TXT=[['Monocentrismo',' tudo converge para um único centro. A atração vence, o solo encarece, a via satura — o centro original colapsa.'],['Expansão difusa',' a periferia cresce sem economia própria. Bairros-dormitório dependentes, deslocamentos longos, a mesma natureza problemática.'],['Policentrismo Interativo',' sete centralidades planejadas absorvem a atração e organizam a expansão. Equilíbrio dinâmico — cada núcleo já nasce com economia, serviços e infraestrutura.']];
+ const TXT=[['Monocentrismo',' tudo converge para um único centro. A atração vence, o solo encarece, a via satura — o centro original colapsa.'],['Expansão difusa',' o centro saturado encarece a moradia e força a população a buscar imóveis mais acessíveis na periferia, que permanece dependente dos empregos e serviços do centro.'],['Policentrismo Interativo',' sete centralidades planejadas absorvem a atração e organizam a expansão. Equilíbrio dinâmico — cada núcleo já nasce com economia, serviços e infraestrutura.']];
  let target=0,val=0,stage=-1,vis=false,started=false,initialPaint=false,last=0,time=0;
  const homes=Array.from({length:100},(_,i)=>{const a=i*2.399963,r=100+(i*73%310);return{x:C+r*Math.cos(a),y:C+r*Math.sin(a)}});
  const mix=(a,b,t)=>a+(b-a)*t;
@@ -830,12 +830,12 @@ main section[id]{scroll-margin-top:78px}
  eq.step=1;eq.addEventListener('input',()=>{started=true;update()});update();
  // A distribuição radial fica congelada até o gráfico entrar no campo de visão.
  // O scroll apenas dispara a animação inicial; o modulador mantém o controle.
- if('IntersectionObserver' in window)new IntersectionObserver(entries=>{const e=entries[0];vis=e.isIntersecting;if(e.intersectionRatio>=.25)started=true;},{threshold:[0,.25]}).observe(cv);
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{const e=entries[0];vis=e.isIntersecting;if(!vis){started=false;initialPaint=false;time=0;val=target=0;eq.value=0;update();legacyCtx.clearRect(0,0,W,W);P.forEach(p=>{p.x=p.ox;p.y=p.oy;p.vx=p.vy=0;});}else if(e.intersectionRatio>=.5)started=true;},{threshold:[0,.5]}).observe(cv);
  else {vis=true;started=true;}
 
  const legacyCanvas=document.createElement("canvas");legacyCanvas.width=legacyCanvas.height=W;const legacyCtx=legacyCanvas.getContext("2d");
   const N=matchMedia('(max-width:860px)').matches?420:900, P=[];
-  for(let i=0;i<N;i++){const a=Math.random()*6.283,r=Math.random()*380;P.push({x:C+Math.cos(a)*r,y:C+Math.sin(a)*r,vx:0,vy:0,k:i%7})}
+  for(let i=0;i<N;i++){const a=Math.random()*6.283,r=Math.random()*380;P.push({x:C+Math.cos(a)*r,y:C+Math.sin(a)*r,ox:C+Math.cos(a)*r,oy:C+Math.sin(a)*r,vx:0,vy:0,k:i%7})}
   const legacyNodes=[...Array(7)].map((_,i)=>{const a=i/7*6.283-1.5708;return{x:C+Math.cos(a)*250,y:C+Math.sin(a)*250}});
 
  function legacyDraw(m,alpha,advance=true){
@@ -845,7 +845,7 @@ main section[id]{scroll-margin-top:78px}
     const wC=Math.max(0,1-m*2.2), wE=Math.max(0,1-Math.abs(m-.45)*3.2), wN=Math.max(0,(m-.55)*2.4);
     legacyNodes.forEach((n,i)=>{legacyCtx.beginPath();legacyCtx.arc(n.x,n.y,6+wN*16,0,6.283);legacyCtx.fillStyle=`rgba(227,169,19,${.15+wN*.7})`;legacyCtx.fill();
       if(wN>.1){const nn=legacyNodes[(i+1)%7];legacyCtx.strokeStyle=`rgba(138,67,32,${wN*.5})`;legacyCtx.setLineDash([6,6]);legacyCtx.beginPath();legacyCtx.moveTo(n.x,n.y);legacyCtx.lineTo(nn.x,nn.y);legacyCtx.stroke();legacyCtx.setLineDash([])}});
-    legacyCtx.beginPath();legacyCtx.arc(C,C,8+wC*26,0,6.283);legacyCtx.fillStyle=`rgba(138,67,32,${.25+wC*.6})`;legacyCtx.fill();
+    legacyCtx.beginPath();legacyCtx.arc(C,C,8+wC*26+wE*(22+3*Math.sin(time*5)),0,6.283);legacyCtx.fillStyle=`rgba(138,67,32,${Math.min(1,.25+wC*.6+wE*.4)})`;legacyCtx.fill();
     for(const p of P){
       let ax=0,ay=0;
       const dx=C-p.x,dy=C-p.y,d=Math.hypot(dx,dy)+1;
@@ -864,7 +864,7 @@ main section[id]{scroll-margin-top:78px}
  }
  function draw(mode,alpha,t,brown,gold,ink){if(alpha<.001)return;ctx.save();ctx.globalAlpha=1;
  const pulse=(Math.sin(t*1.7)+1)/2;
- {nodes.forEach((n,i)=>{line(n,nodes[(i+1)%7],brown,alpha*.45);line(n,nodes[(i+2)%7],gold,alpha*.25);line(n,center,brown,alpha*.18)});nodes.forEach((n,i)=>{for(let j=0;j<2;j++){const p=(t*.32+j*.5+i*.11)%1;ring(n,22+p*163,gold,alpha*.45*(1-p));flow(n,nodes[(i+1)%7],p,gold,alpha);flow(nodes[(i+2)%7],n,p,gold,alpha)}flow(n,center,(t*.15+i/7)%1,brown,alpha*.65);dot(n.x,n.y,21,gold,alpha)});dot(C,C,15,brown,alpha);
+ {nodes.forEach((n,i)=>{line(n,nodes[(i+1)%7],brown,alpha*.45);line(n,nodes[(i+2)%7],gold,alpha*.25);line(n,center,brown,alpha*.18)});nodes.forEach((n,i)=>{for(let j=0;j<2;j++){const p=(t*.32+j*.5+i*.11)%1;ring(n,22+p*163,gold,alpha*.45*(1-p));flow(n,nodes[(i+1)%7],p,gold,alpha);flow(nodes[(i+2)%7],n,p,gold,alpha)}flow(n,center,(t*.15+i/7)%1,brown,alpha*.65);dot(n.x,n.y,21,gold,alpha)});dot(C,C,25.2,brown,alpha);
  // Os pontos da expansão difusa são os mesmos que passam a orbitar os sete núcleos.
  const q=alpha*alpha*(3-2*alpha);
  P.forEach((p,i)=>{const n=nodes[p.k],a=i*2.399963+t*(.65+(i%5)*.09),r=25+(i*73%155);const x=mix(p.x,n.x+Math.cos(a)*r,q),y=mix(p.y,n.y+Math.sin(a)*r,q);dot(x,y,1.35,p.k===6?gold:brown,alpha);});
