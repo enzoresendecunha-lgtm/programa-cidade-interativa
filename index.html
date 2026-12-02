@@ -861,10 +861,7 @@ main section[id]{scroll-margin-top:78px}
  }
  function draw(mode,alpha,t,brown,gold,ink){if(alpha<.001)return;ctx.save();ctx.globalAlpha=1;
  const pulse=(Math.sin(t*1.7)+1)/2;
- {nodes.forEach((n,i)=>{line(n,nodes[(i+1)%7],brown,alpha*.45);line(n,nodes[(i+2)%7],gold,alpha*.25);line(n,center,brown,alpha*.18)});nodes.forEach((n,i)=>{for(let j=0;j<2;j++){const p=(t*.32+j*.5+i*.11)%1;ring(n,22+p*78,gold,alpha*.45*(1-p));flow(n,nodes[(i+1)%7],p,gold,alpha);flow(nodes[(i+2)%7],n,p,gold,alpha)}flow(n,center,(t*.15+i/7)%1,brown,alpha*.65);dot(n.x,n.y,21,gold,alpha)});dot(C,C,15,brown,alpha);
- // Os pontos da expansão difusa são os mesmos que passam a orbitar os sete núcleos.
- const q=alpha*alpha*(3-2*alpha);
- P.forEach((p,i)=>{const n=nodes[p.k],a=i*2.399963+t*(.35+(i%5)*.045),r=25+(i*73%58);const x=mix(p.x,n.x+Math.cos(a)*r,q),y=mix(p.y,n.y+Math.sin(a)*r,q);dot(x,y,1.35,p.k===6?gold:brown,alpha);});}
+ {nodes.forEach((n,i)=>{line(n,nodes[(i+1)%7],brown,alpha*.45);line(n,nodes[(i+2)%7],gold,alpha*.25);line(n,center,brown,alpha*.18)});nodes.forEach((n,i)=>{for(let j=0;j<12;j++){const a=j*tau/12+i*.4, r=65+(j%3)*15,h={x:n.x+Math.cos(a)*r,y:n.y+Math.sin(a)*r};const p=(t*.27+j/12+i*.13)%1;flow(h,n,p,brown,alpha*.9);flow(n,h,(p+.5)%1,gold,alpha*.9)}for(let j=0;j<2;j++){const p=(t*.32+j*.5+i*.11)%1;ring(n,22+p*78,gold,alpha*.45*(1-p));flow(n,nodes[(i+1)%7],p,gold,alpha);flow(nodes[(i+2)%7],n,p,gold,alpha)}flow(n,center,(t*.15+i/7)%1,brown,alpha*.65);dot(n.x,n.y,21,gold,alpha);dot(n.x,n.y,8,brown,alpha)});dot(C,C,15,brown,alpha);}
  ctx.restore();}
  function frame(now){requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!vis)return;time+=dt;val=mix(val,target,1-Math.exp(-dt*7));if(Math.abs(val-target)<.001)val=target;const css=getComputedStyle(document.documentElement),brown=css.getPropertyValue('--corten').trim()||'#8a4320',gold=css.getPropertyValue('--ipe').trim()||'#e3a913',ink=css.getPropertyValue('--tinta').trim()||brown;ctx.clearRect(0,0,W,W);ctx.save();ctx.beginPath();ctx.arc(C,C,C-8,0,tau);ctx.clip();const f=Math.max(0,val-1);if(f<1)legacyDraw(Math.min(val,1)*.5,1-f);if(f>0)draw(2,f,time,brown,gold,ink);ctx.restore()}
  requestAnimationFrame(frame);
