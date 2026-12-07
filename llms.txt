@@ -1,0 +1,26 @@
+# Programa Cidade Interativa
+
+> Programa de organização urbana fundamentado no Policentrismo Interativo, de Humberto Moreira.
+
+## Fontes públicas
+
+- [Site oficial](https://programacidadeinterativa.com.br/)
+- [Livro digital](https://programacidadeinterativa.com.br/livro.html)
+- [Perspectivas](https://programacidadeinterativa.com.br/perspectivas/)
+- [Artigo inaugural](https://programacidadeinterativa.com.br/perspectivas/crescimento-valorizacao-e-estagnacao/)
+- [Base de conhecimento](https://programacidadeinterativa.com.br/conhecimento/)
+
+## Conceitos
+
+- [Policentrismo Interativo](https://programacidadeinterativa.com.br/conhecimento/policentrismo-interativo/): Tese de organização urbana desenvolvida por Humberto Moreira no âmbito do Programa Cidade Interativa. Propõe que os polos urbanos tenham autonomia funcional e interoperabilidade sistêmica.
+- [Programa Cidade Interativa](https://programacidadeinterativa.com.br/conhecimento/programa-cidade-interativa/): Programa de organização urbana fundamentado no Policentrismo Interativo, que compreende o território como ativo estratégico para o desenvolvimento econômico e social.
+- [Humberto Moreira](https://programacidadeinterativa.com.br/conhecimento/humberto-moreira/): Urbanista estratégico e autor da tese do Policentrismo Interativo e do livro Cidade Interativa — Organização Urbana como Ferramenta de Gestão.
+- [Gentileza Urbana](https://programacidadeinterativa.com.br/conhecimento/gentileza-urbana/): Princípio de colaboração territorial entendido como tecnologia social e protocolo de cooperação entre centralidades.
+- [Autonomia funcional](https://programacidadeinterativa.com.br/conhecimento/autonomia-funcional/): Capacidade de uma centralidade de prover o cotidiano de sua população sem dependência hierárquica permanente do centro tradicional.
+- [Interoperabilidade sistêmica](https://programacidadeinterativa.com.br/conhecimento/interoperabilidade-sistemica/): Capacidade de centralidades autônomas se conectarem em malha para complementação econômica, social e cultural.
+- [Geração de excedentes próprios](https://programacidadeinterativa.com.br/conhecimento/geracao-de-excedentes/): Princípio que associa a sustentabilidade das centralidades à geração de excedentes econômicos, sociais e culturais.
+- [Centralidades Planejadas](https://programacidadeinterativa.com.br/conhecimento/centralidades-planejadas/): Organização territorial voltada à autonomia funcional, à atração de fluxos e à integração entre diferentes partes da cidade.
+- [Núcleos Vocacionais](https://programacidadeinterativa.com.br/conhecimento/nucleos-vocacionais/): Sete vocações materializadas em parques, fundamentadas em uso misto, densidade equilibrada, mobilidade ativa e moradia universal.
+- [Forças de atração e expansão](https://programacidadeinterativa.com.br/conhecimento/forcas-de-atracao-e-expansao/): A atração concentra atividades por economias de aglomeração; a expansão distribui atividades e população pelo território.
+- [Policentrismo Interativo e outros modelos urbanos](https://programacidadeinterativa.com.br/conhecimento/modelos-urbanos/): Na comparação proposta por Humberto Moreira, a Cidade de 15 Minutos enfatiza a proximidade, enquanto o Policentrismo Interativo enfatiza autonomia funcional e troca entre centralidades.
+- [Fundamentação teórica e publicações](https://programacidadeinterativa.com.br/conhecimento/fundamentacao-teorica/): O livro Cidade Interativa — Organização Urbana como Ferramenta de Gestão apresenta o programa e sua tese urbanística.
