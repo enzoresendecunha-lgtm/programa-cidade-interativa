@@ -40,3 +40,6 @@
 - [faq-es](https://programacidadeinterativa.com.br/faq-es/)
 - [publicacoes](https://programacidadeinterativa.com.br/publicacoes/)
 - [for-ai](https://programacidadeinterativa.com.br/for-ai/)
+
+## Perspectivas — novo ensaio
+- [Por que o amor? — Do carimbo biológico à gentileza urbana](https://programacidadeinterativa.com.br/perspectivas/por-que-o-amor/): Ensaio de Humberto Moreira sobre amor, cooperação e Gentileza Urbana no Policentrismo Interativo.
