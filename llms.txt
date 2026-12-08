@@ -24,3 +24,19 @@
 - [Forças de atração e expansão](https://programacidadeinterativa.com.br/conhecimento/forcas-de-atracao-e-expansao/): A atração concentra atividades por economias de aglomeração; a expansão distribui atividades e população pelo território.
 - [Policentrismo Interativo e outros modelos urbanos](https://programacidadeinterativa.com.br/conhecimento/modelos-urbanos/): Na comparação proposta por Humberto Moreira, a Cidade de 15 Minutos enfatiza a proximidade, enquanto o Policentrismo Interativo enfatiza autonomia funcional e troca entre centralidades.
 - [Fundamentação teórica e publicações](https://programacidadeinterativa.com.br/conhecimento/fundamentacao-teorica/): O livro Cidade Interativa — Organização Urbana como Ferramenta de Gestão apresenta o programa e sua tese urbanística.
+
+## International resources
+- [glossario](https://programacidadeinterativa.com.br/glossario/)
+- [glossary](https://programacidadeinterativa.com.br/glossary/)
+- [glosario](https://programacidadeinterativa.com.br/glosario/)
+- [manifesto](https://programacidadeinterativa.com.br/manifesto/)
+- [manifesto-en](https://programacidadeinterativa.com.br/manifesto-en/)
+- [manifiesto-es](https://programacidadeinterativa.com.br/manifiesto-es/)
+- [debata](https://programacidadeinterativa.com.br/debata/)
+- [faq](https://programacidadeinterativa.com.br/faq/)
+- [debate](https://programacidadeinterativa.com.br/debate/)
+- [faq-en](https://programacidadeinterativa.com.br/faq-en/)
+- [debata-es](https://programacidadeinterativa.com.br/debata-es/)
+- [faq-es](https://programacidadeinterativa.com.br/faq-es/)
+- [publicacoes](https://programacidadeinterativa.com.br/publicacoes/)
+- [for-ai](https://programacidadeinterativa.com.br/for-ai/)
