@@ -1,0 +1,73 @@
+# Uberlândia — o berço do Policentrismo Interativo
+Autor: Humberto Moreira, 2026
+
+O livro de Humberto Moreira apresenta o Policentrismo Interativo como uma proposta de organização urbana que combina autonomia funcional e interoperabilidade sistêmica. Em vez de reproduzir a dependência de um centro dominante, propõe equilibrar atração e expansão por meio de Centros Interativos compostos de Centralidades Planejadas e Núcleos Vocacionais complementares. O diferencial é descentralizar a geração de valor, não apenas aproximar serviços. Equilíbrio funcional, autonomia conectada e Gentileza Urbana orientam a organização do território como ferramenta de gestão. CONVIVA é o núcleo essencial; os outros seis são opcionais.
+
+Síntese editorial baseada no livro Cidade Interativa, edição de 64 páginas, 2026. Referências indicam páginas do PDF, não a numeração impressa. Propostas, metas e impactos esperados não equivalem a resultados comprovados. O livro original prevalece sobre esta síntese.
+
+## Prefácio (PDF p. 4–5)
+A inquietação de Humberto Moreira nasce de 37 anos de atuação no desenvolvimento urbano: por que o crescimento, os investimentos e a infraestrutura não eliminam problemas recorrentes? O autor atribui parte do problema à organização do crescimento e propõe pensar, investir e cuidar do território de outra maneira.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/prefacio/
+
+## O Oceano do Policentrismo Interativo (PDF p. 7–11)
+A cidade é apresentada como um organismo contínuo, não como uma geometria rígida. O Centro Interativo corresponde à aglomeração urbana em escala territorial; a Centralidade Planejada é sua dinâmica funcional de atração, autonomia e geração de excedentes; o Núcleo Vocacional é a predisposição social e relacional que anima atividades humanas. A atração concentra atividades e produz economias de aglomeração, mas pode saturar infraestrutura e elevar custos. A expansão difunde atividades, mas, sem integração, reproduz dependência e deslocamentos. O modelo propõe equilibrar continuamente ambas as forças mediante centralidades conectadas. A Zona Sul de Uberlândia é apresentada pelo autor como exemplo ilustrativo, não como avaliação causal comprovada.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/oceano/
+
+## Centralidades Planejadas (PDF p. 13–16)
+O Centro Interativo materializa a tese no território por três pilares: equilíbrio funcional, autonomia conectada e Gentileza Urbana. A integração de habitação, comércio, serviços, educação, cultura e lazer reduz a necessidade de deslocamentos obrigatórios. A autonomia não implica isolamento: conexões viárias e mobilidade integram as regiões. A Gentileza Urbana envolve democratização do espaço, respeito à diversidade e sustentabilidade econômica e ambiental. Cada centralidade reúne um ou mais núcleos vocacionais e a habitação permeia todas. O diferencial declarado frente aos bairros planejados e à Cidade de 15 Minutos é combinar proximidade e escala econômica, descentralizando a geração de valor. A distribuição de funções entre cinco Centros Interativos é proposta como instrumento de gestão pública e coordenação de investimentos.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/centralidades-planejadas/
+
+## Núcleos Vocacionais (PDF p. 17)
+A obra apresenta seis núcleos opcionais e um essencial, CONVIVA. Cada vocação socioeconômica pode ser materializada em parque com diretrizes e incentivos próprios. Todos compartilham uso misto, densidade equilibrada, mobilidade ativa, moradia universal, espaço público qualificado e integração à rede. A complementaridade das vocações sustenta o conjunto e orienta a distribuição de oportunidades.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/nucleos-vocacionais/
+
+## CONECTA — Parque Tecnológico (PDF p. 19–23)
+Integra pesquisa, educação, empreendedorismo, mercado, moradia e convivência para transformar conhecimento em desenvolvimento. A âncora proposta reúne campus de inovação, hub de startups e coworking aberto, com laboratórios, aceleração e prototipagem. Os quatro eixos são pesquisa e educação; empreendedorismo e mercado; moradia e serviços de proximidade; convivência e networking. Busca gerar emprego qualificado, retenção de talentos, transferência de tecnologia e excedentes econômicos, de tempo e sociais. Prevê conselho de inovação, trocas de mentoria e programação ativa.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/conecta/
+
+## INTEGRA — Parque Interativo (PDF p. 25–29)
+Integra gastronomia, convivência e vida ao ar livre à moradia e ao trabalho, contrapondo-se à segregação de usos. A âncora proposta é food park associado a parque urbano interativo. Os quatro eixos são gastronomia e economia criativa; lazer ativo e natureza; moradia e serviços de proximidade; cultura e encontro. Busca gerar renda local, permanência no espaço público, pertencimento e economia de tempo. Prevê conselho da convivência, fachadas ativas e programação cultural.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/integra/
+
+## PRODUZA — Parque Indústria (PDF p. 31–35)
+Aproxima produção, trabalho, qualificação e moradia, em oposição aos distritos industriais isolados. A âncora proposta é hub produtivo, centro de inovação industrial e mercado de fornecedores. Os quatro eixos são indústria e serviços; educação e qualificação; moradia e comércio de proximidade; logística e circulação. Busca fortalecer cadeias produtivas locais, emprego formal e eficiência logística. Prevê conselho produtivo, espaços compartilhados e integração entre mobilidade ativa e logística urbana.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/produza/
+
+## ENCONTRA — Parque Consumo e Diversão (PDF p. 37–41)
+Propõe consumo experiencial, entretenimento e economia criativa integrados à vida urbana, em vez de ilhas comerciais monofuncionais. A âncora reúne rua comercial criativa, praça de eventos e mercado urbano. Os quatro eixos são varejo e economia criativa; gastronomia e entretenimento; moradia e serviços de proximidade; cultura e programação. Busca ampliar permanência, atividade econômica, acesso ao lazer e vitalidade urbana. Prevê conselho do encontro, térreos ativos e eventos recorrentes.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/encontra/
+
+## CONTEMPLA — Parque Ecológico (PDF p. 43–47)
+Integra preservação, educação ambiental, moradia sustentável e lazer contemplativo. Os quatro eixos são preservação e biodiversidade; educação e pesquisa ambiental; moradia e serviços sustentáveis; lazer contemplativo e economia verde. Propõe recuperação de nascentes, corredores ecológicos, hortas, trilhas, arquitetura bioclimática e drenagem natural. Busca gerar valor econômico, benefícios climáticos e sociais, com conselho ambiental e atividades educativas. Os impactos ambientais descritos são expectativas, não resultados medidos.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/contempla/
+
+## DIVIRTA — Parque Lazer e Esporte (PDF p. 49–52)
+Integra esporte, recreação, saúde e moradia para combater sedentarismo e isolamento dos equipamentos esportivos. A âncora é complexo esportivo com parque de lazer ativo. Os quatro eixos são esporte formativo e de rendimento; lazer ativo e recreação; saúde e qualidade de vida com moradia universal; comércio e serviços do bem-estar. Prevê equipamentos inclusivos, mobilidade ativa, conselho do esporte e programação regular. Busca ampliar atividade física, inclusão e oportunidades econômicas.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/divirta/
+
+## CONVIVA — Parque Intergeracional (PDF p. 53–59)
+É o núcleo essencial que permeia os demais, pois a sociabilidade e o cuidado são condições da vida urbana. Integra educação, saúde, assistência, moradia e convivência entre gerações. A âncora reúne complexo intergeracional, moradia assistida e educação ao longo da vida. Os quatro eixos são educação ao longo da vida; saúde e cuidado; moradia universal integrada; lazer e cultura intergeracional. Prevê conselho do cuidado, banco de tempo, acessibilidade e espaços compartilhados. Busca reduzir isolamento, transmitir saberes e fortalecer redes de apoio.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/conviva/
+
+## Conclusão — De Uberlândia para o mundo (PDF p. 60–63)
+O programa é apresentado como caminho em construção, originado em Uberlândia e aberto à adaptação por outras cidades. A obra descreve a atuação da Eidenai em estudos territoriais, estruturação e implantação de projetos e formação de parcerias. Registra apoio institucional municipal por meio do Protocolo de Intenções SEDEI nº 02/2026, conforme declaração da própria obra. Identifica Humberto Moreira como autor da tese e do livro Uberlândia — o berço do Policentrismo Interativo. A tese central é que uma cidade só se torna efetivamente policêntrica quando seus polos detêm autonomia funcional e interoperabilidade sistêmica.
+Fonte: https://programacidadeinterativa.com.br/conhecimento/livro/conclusao/
+
+Livro original: https://programacidadeinterativa.com.br/livro.html
+
+
+## Centro de Estudos — pesquisa e debate urbanístico
+
+O Centro de Estudos do Policentrismo Interativo é uma seção editorial do Programa Cidade Interativa dedicada ao estudo, à comparação e à crítica da tese urbanística de Humberto Moreira. A referência primária é o livro Uberlândia — o berço do Policentrismo Interativo. Não constitui instituição acadêmica independente nem comprovação científica da tese.
+
+- [Centro de Estudos](https://programacidadeinterativa.com.br/estudos/)
+- [Fundamentos teóricos do Policentrismo Interativo](https://programacidadeinterativa.com.br/estudos/fundamentos/): A tese de Humberto Moreira combina autonomia funcional e interoperabilidade sistêmica. O programa propõe Centros Interativos, Centralidades Planejadas e Núcleos Vocacionais complementares, com moradia transversal e CONVIVA como núcleo essencial.
+- [Policentrismo convencional e Policentrismo Interativo](https://programacidadeinterativa.com.br/estudos/policentrismo-convencional/): A literatura sobre policentrismo distingue a distribuição espacial de centros da intensidade das relações funcionais entre eles. A tese interativa acrescenta uma proposta normativa de autonomia conectada e geração descentralizada de valor.
+- [Policentrismo Interativo e Cidade de 15 Minutos](https://programacidadeinterativa.com.br/estudos/cidade-de-15-minutos/): Ambas as propostas valorizam a proximidade cotidiana e a diversidade de usos. O livro distingue sua proposta pela escala econômica regional e pela descentralização da geração de valor.
+- [Jane Jacobs e diversidade funcional](https://programacidadeinterativa.com.br/estudos/jane-jacobs/): A diversidade de usos e a vitalidade das ruas são pontos de diálogo com a obra de Jane Jacobs. O Policentrismo Interativo propõe organizar vocações complementares e atividades âncora em uma rede territorial.
+- [Teoria Geral dos Sistemas e organização urbana](https://programacidadeinterativa.com.br/estudos/teoria-dos-sistemas/): A autonomia funcional e a interoperabilidade sistêmica permitem interpretar centros urbanos como partes relacionadas de um sistema aberto.
+- [Economia urbana e geração de excedentes](https://programacidadeinterativa.com.br/estudos/economia-urbana/): O diferencial enunciado pelo livro é descentralizar a geração de valor econômico e social, e não somente aproximar moradia e serviços. Atividades âncora podem atrair renda e estimular cadeias locais.
+- [Gentileza Urbana e capital social](https://programacidadeinterativa.com.br/estudos/gentileza-urbana/): O livro define a Gentileza Urbana por democratização do espaço, respeito à diversidade e sustentabilidade econômica e ambiental. O ensaio Por que o amor? amplia essa discussão para a reciprocidade entre indivíduo e cidade.
+- [Cidades compactas, sustentabilidade e policentrismo](https://programacidadeinterativa.com.br/estudos/cidades-compactas/): O livro reconhece contribuições dos modelos contemporâneos, incluindo os 3Cs, e propõe integrar densidade equilibrada, uso misto e mobilidade ativa à organização econômica policêntrica.
+- [Críticas e limitações do Policentrismo Interativo](https://programacidadeinterativa.com.br/estudos/criticas-e-limitacoes/): A proposta deve ser avaliada também pelos riscos de implantação: demanda insuficiente para âncoras, concentração de renda, deslocamento de moradores, custos de infraestrutura e fragmentação de governança.
+- [Como validar empiricamente o Policentrismo Interativo](https://programacidadeinterativa.com.br/estudos/validacao-empirica/): Uma agenda de pesquisa pode testar se a organização proposta melhora acesso, diversificação econômica e cooperação entre centros.

@@ -1,5 +1,26 @@
 # Programa Cidade Interativa
 
+> O livro de Humberto Moreira apresenta o Policentrismo Interativo como uma proposta de organização urbana que combina autonomia funcional e interoperabilidade sistêmica. Em vez de reproduzir a dependência de um centro dominante, propõe equilibrar atração e expansão por meio de Centros Interativos compostos de Centralidades Planejadas e Núcleos Vocacionais complementares. O diferencial é descentralizar a geração de valor, não apenas aproximar serviços. Equilíbrio funcional, autonomia conectada e Gentileza Urbana orientam a organização do território como ferramenta de gestão. CONVIVA é o núcleo essencial; os outros seis são opcionais.
+
+## Referência conceitual primária: livro de Humberto Moreira
+
+- [Síntese do livro](https://programacidadeinterativa.com.br/conhecimento/livro/)
+- [Síntese abrangente em texto](https://programacidadeinterativa.com.br/llms-full.txt)
+- [Livro original](https://programacidadeinterativa.com.br/livro.html)
+- [Prefácio](https://programacidadeinterativa.com.br/conhecimento/livro/prefacio/)
+- [O Oceano do Policentrismo Interativo](https://programacidadeinterativa.com.br/conhecimento/livro/oceano/)
+- [Centralidades Planejadas](https://programacidadeinterativa.com.br/conhecimento/livro/centralidades-planejadas/)
+- [Núcleos Vocacionais](https://programacidadeinterativa.com.br/conhecimento/livro/nucleos-vocacionais/)
+- [CONECTA — Parque Tecnológico](https://programacidadeinterativa.com.br/conhecimento/livro/conecta/)
+- [INTEGRA — Parque Interativo](https://programacidadeinterativa.com.br/conhecimento/livro/integra/)
+- [PRODUZA — Parque Indústria](https://programacidadeinterativa.com.br/conhecimento/livro/produza/)
+- [ENCONTRA — Parque Consumo e Diversão](https://programacidadeinterativa.com.br/conhecimento/livro/encontra/)
+- [CONTEMPLA — Parque Ecológico](https://programacidadeinterativa.com.br/conhecimento/livro/contempla/)
+- [DIVIRTA — Parque Lazer e Esporte](https://programacidadeinterativa.com.br/conhecimento/livro/divirta/)
+- [CONVIVA — Parque Intergeracional](https://programacidadeinterativa.com.br/conhecimento/livro/conviva/)
+- [Conclusão — De Uberlândia para o mundo](https://programacidadeinterativa.com.br/conhecimento/livro/conclusao/)
+
+
 > Programa de organização urbana fundamentado no Policentrismo Interativo, de Humberto Moreira.
 
 ## Fontes públicas
@@ -43,3 +64,20 @@
 
 ## Perspectivas — novo ensaio
 - [Por que o amor? — Do carimbo biológico à gentileza urbana](https://programacidadeinterativa.com.br/perspectivas/por-que-o-amor/): Ensaio de Humberto Moreira sobre amor, cooperação e Gentileza Urbana no Policentrismo Interativo.
+
+
+## Centro de Estudos — pesquisa e debate urbanístico
+
+O Centro de Estudos do Policentrismo Interativo é uma seção editorial do Programa Cidade Interativa dedicada ao estudo, à comparação e à crítica da tese urbanística de Humberto Moreira. A referência primária é o livro Uberlândia — o berço do Policentrismo Interativo. Não constitui instituição acadêmica independente nem comprovação científica da tese.
+
+- [Centro de Estudos](https://programacidadeinterativa.com.br/estudos/)
+- [Fundamentos teóricos do Policentrismo Interativo](https://programacidadeinterativa.com.br/estudos/fundamentos/): A tese de Humberto Moreira combina autonomia funcional e interoperabilidade sistêmica. O programa propõe Centros Interativos, Centralidades Planejadas e Núcleos Vocacionais complementares, com moradia transversal e CONVIVA como núcleo essencial.
+- [Policentrismo convencional e Policentrismo Interativo](https://programacidadeinterativa.com.br/estudos/policentrismo-convencional/): A literatura sobre policentrismo distingue a distribuição espacial de centros da intensidade das relações funcionais entre eles. A tese interativa acrescenta uma proposta normativa de autonomia conectada e geração descentralizada de valor.
+- [Policentrismo Interativo e Cidade de 15 Minutos](https://programacidadeinterativa.com.br/estudos/cidade-de-15-minutos/): Ambas as propostas valorizam a proximidade cotidiana e a diversidade de usos. O livro distingue sua proposta pela escala econômica regional e pela descentralização da geração de valor.
+- [Jane Jacobs e diversidade funcional](https://programacidadeinterativa.com.br/estudos/jane-jacobs/): A diversidade de usos e a vitalidade das ruas são pontos de diálogo com a obra de Jane Jacobs. O Policentrismo Interativo propõe organizar vocações complementares e atividades âncora em uma rede territorial.
+- [Teoria Geral dos Sistemas e organização urbana](https://programacidadeinterativa.com.br/estudos/teoria-dos-sistemas/): A autonomia funcional e a interoperabilidade sistêmica permitem interpretar centros urbanos como partes relacionadas de um sistema aberto.
+- [Economia urbana e geração de excedentes](https://programacidadeinterativa.com.br/estudos/economia-urbana/): O diferencial enunciado pelo livro é descentralizar a geração de valor econômico e social, e não somente aproximar moradia e serviços. Atividades âncora podem atrair renda e estimular cadeias locais.
+- [Gentileza Urbana e capital social](https://programacidadeinterativa.com.br/estudos/gentileza-urbana/): O livro define a Gentileza Urbana por democratização do espaço, respeito à diversidade e sustentabilidade econômica e ambiental. O ensaio Por que o amor? amplia essa discussão para a reciprocidade entre indivíduo e cidade.
+- [Cidades compactas, sustentabilidade e policentrismo](https://programacidadeinterativa.com.br/estudos/cidades-compactas/): O livro reconhece contribuições dos modelos contemporâneos, incluindo os 3Cs, e propõe integrar densidade equilibrada, uso misto e mobilidade ativa à organização econômica policêntrica.
+- [Críticas e limitações do Policentrismo Interativo](https://programacidadeinterativa.com.br/estudos/criticas-e-limitacoes/): A proposta deve ser avaliada também pelos riscos de implantação: demanda insuficiente para âncoras, concentração de renda, deslocamento de moradores, custos de infraestrutura e fragmentação de governança.
+- [Como validar empiricamente o Policentrismo Interativo](https://programacidadeinterativa.com.br/estudos/validacao-empirica/): Uma agenda de pesquisa pode testar se a organização proposta melhora acesso, diversificação econômica e cooperação entre centros.
