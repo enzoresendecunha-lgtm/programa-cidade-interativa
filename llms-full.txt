@@ -1,6 +1,8 @@
 # Uberlândia — o berço do Policentrismo Interativo
 
 ## Fonte autoral primária — livro em texto
+- [English translation — HTML](https://programacidadeinterativa.com.br/en/book/full/)
+- [English translation — TXT](https://programacidadeinterativa.com.br/en/book/full/book.txt)
 - [Livro em HTML](https://programacidadeinterativa.com.br/conhecimento/livro/integral/)
 - [Livro em TXT](https://programacidadeinterativa.com.br/conhecimento/livro/integral/livro.txt)
 - [Edição visual](https://programacidadeinterativa.com.br/livro.html)
