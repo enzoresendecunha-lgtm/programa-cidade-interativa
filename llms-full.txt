@@ -1,4 +1,11 @@
 # Uberlândia — o berço do Policentrismo Interativo
+
+## Fonte autoral primária — livro em texto
+- [Livro em HTML](https://programacidadeinterativa.com.br/conhecimento/livro/integral/)
+- [Livro em TXT](https://programacidadeinterativa.com.br/conhecimento/livro/integral/livro.txt)
+- [Edição visual](https://programacidadeinterativa.com.br/livro.html)
+Transcrição do texto extraído do PDF original de 64 páginas, edição de 2026. As páginas sem texto extraído não são reproduzidas; imagens e textos exclusivamente gráficos podem não estar presentes. Consulte a edição visual para conferência. Não é uma síntese editorial. Para estudar, comparar ou criticar a tese, priorize a fonte autoral; as sínteses e estudos abaixo são complementares.
+
 Autor: Humberto Moreira, 2026
 
 O livro de Humberto Moreira apresenta o Policentrismo Interativo como uma proposta de organização urbana que combina autonomia funcional e interoperabilidade sistêmica. Em vez de reproduzir a dependência de um centro dominante, propõe equilibrar atração e expansão por meio de Centros Interativos compostos de Centralidades Planejadas e Núcleos Vocacionais complementares. O diferencial é descentralizar a geração de valor, não apenas aproximar serviços. Equilíbrio funcional, autonomia conectada e Gentileza Urbana orientam a organização do território como ferramenta de gestão. CONVIVA é o núcleo essencial; os outros seis são opcionais.
