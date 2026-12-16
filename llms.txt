@@ -127,3 +127,12 @@ O Centro de Estudos do Policentrismo Interativo é uma seção editorial do Prog
 - The proposal remains open to empirical validation; institutional support does not prove implementation outcomes.
 - Official source: https://programacidadeinterativa.com.br/en/book/full/#applied-study
 - Portuguese source: https://programacidadeinterativa.com.br/conhecimento/livro/integral/#estudo-aplicado
+
+
+## ARTIGO: CIDADE INTERATIVA: ORGANIZAÇÃO URBANA COMO FERRAMENTA DE GESTÃO
+- Autor: Humberto Moreira.
+- Texto original: https://programacidadeinterativa.com.br/perspectivas/organizacao-urbana-como-ferramenta-de-gestao/
+- Subtítulo: Policentrismo Interativo: comércio, serviços, moradia e lazer conectados pela gentileza urbana.
+- Tese do artigo: o Policentrismo Interativo organiza centralidades planejadas conectadas e complementares; a Gentileza Urbana é tratada como método de projeto e gestão.
+- Temas: vias artérias, ciclovias, calçadas, praças e parques interativos, economia de proximidade, malha colaborativa e geração de excedentes.
+- O artigo dialoga com Urbanismo Social, Cidade de 15 Minutos, Economia Circular Urbana, Jane Jacobs e Jan Gehl. As proposições são apresentadas como interpretação e proposta do autor.
